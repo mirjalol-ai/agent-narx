@@ -92,7 +92,8 @@
       margin-bottom: 24px;
     }
 
-    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; max-width: 100%; }
+    .brand > div:last-child { min-width: 0; flex: 1; }
     .brand-mark {
       width: 42px; height: 42px;
       border-radius: 12px;
@@ -159,7 +160,14 @@
       gap: 24px;
       align-items: start;
     }
-    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+    .layout > main, .layout > aside { min-width: 0; }
+    @media (max-width: 920px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 600px) {
+      .container { padding: 16px 14px 96px; }
+      .panel { padding: 16px; }
+      .seg-grid, .seg-grid.two { grid-template-columns: minmax(0, 1fr); }
+      .hero { grid-template-columns: minmax(0, 1fr); }
+    }
 
     .panel {
       background: var(--surface);
@@ -275,8 +283,8 @@
     .fn-check-box svg { opacity: 0; transform: scale(0.7); transition: all 0.14s ease; }
     .fn-card.checked .fn-check-box svg { opacity: 1; transform: scale(1); }
 
-    .fn-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-    .fn-top strong { font-size: 13.5px; line-height: 1.35; }
+    .fn-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; min-width: 0; }
+    .fn-top strong { font-size: 13.5px; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
     .fn-cost { font-size: 12px; font-weight: 600; text-align: right; white-space: nowrap; }
     .fn-cost span { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
     .fn-card small { color: var(--muted); font-size: 12px; display: block; margin-top: 3px; line-height: 1.4; }
@@ -328,7 +336,7 @@
 
     .mobile-bar {
       display: none;
-      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+      position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: calc(100vw - 24px); z-index: 40;
       background: var(--surface); border: 1px solid var(--line-strong);
       border-radius: 14px; padding: 10px 14px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
