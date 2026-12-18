@@ -1,7 +1,9 @@
 {
-  "versiya": 1,
+  "versiya": 2,
   "valyuta": "USD",
-  "kurs_uzs": 12900,
+  "kurs_uzs": 12168.34,
+  "kurs_sana": "2026-12-18",
+  "kurs_manba": "Markaziy bank (cbu.uz)",
   "sozlamalar": {
     "bepul_server": {
       "nom": "Bepul bulutli server (Oracle, 0$)",
@@ -73,7 +75,7 @@
     {
       "id": "watson",
       "nom": "Shaxsiy yordamchi (Watson)",
-      "qisqa": "Telegramda gaplashadi, ovozni tushunadi, kunlik hisobot va uchrashuvlarni yuritadi.",
+      "qisqa": "Telegramda gaplashadi, ovozni tushunadi, kunlik hisobot, kalendar va uchrashuvlarni yuritadi.",
       "kim_uchun": "Rahbarlar va shaxsiy nazorat uchun",
       "baza_qurish_usd": 250,
       "baza_xizmat_usd": 60,
@@ -83,6 +85,8 @@
         "ovoz_matn",
         "ovoz_javob",
         "brifing_reja",
+        "kalendar_brif",
+        "hujjat_va_taqdimot",
         "xotira_mentor",
         "xavfsizlik_qalqoni"
       ]
@@ -98,6 +102,8 @@
       "boshlangich_funksiyalar": [
         "telegram_chat",
         "rasm_yaratish",
+        "karusel_post",
+        "instagram_direkt",
         "raqib_kuzatuv",
         "jadval_crm",
         "xavfsizlik_qalqoni"
@@ -135,28 +141,28 @@
   "guruhlar": [
     {
       "id": "muloqot",
-      "nom": "Muloqot va Ovoz",
-      "izoh": "Telegramda yozishish, ovoz tushunish va uchrashuv yozish"
+      "nom": "Muloqot, Ovoz va Xatlar",
+      "izoh": "Telegramda yozishish, ovoz, guruhlar, pochta va uchrashuvlar"
     },
     {
       "id": "biznes",
-      "nom": "Biznes, Savdo va Nazorat",
-      "izoh": "Jadvallar, kassa, hisobotlar va xodimlar nazorati"
+      "nom": "Biznes, Savdo va Moliya",
+      "izoh": "Jadvallar, kassa, kalendar, moliya limiti va jamoa nazorati"
     },
     {
       "id": "kontent",
-      "nom": "Kontent, Rasm va Video",
-      "izoh": "Rasm yasash, video kesish, sayt va raqib tahlili"
+      "nom": "Kontent, Rasm, Video va Hujjat",
+      "izoh": "Rasm, video, hujjat, taqdimot, reklama va kanal yuritish"
     },
     {
       "id": "kompyuter",
-      "nom": "Kompyuter va Brauzer ishlari",
-      "izoh": "Mijozning kompyuteridagi dastur va oynalarda ishlash"
+      "nom": "Kompyuter, Brauzer va Fayllar",
+      "izoh": "Mijozning kompyuteri, brauzer oynasi, disk va himoya kamerasi"
     },
     {
       "id": "himoya",
-      "nom": "Xotira va Himoya",
-      "izoh": "Bilimlar xotirasi va agent kodini yashirish himoyasi"
+      "nom": "Xotira, Himoya va Avtonomlik",
+      "izoh": "Bilim xotirasi, xatolarni tekshirish, tungi ish va sir himoyasi"
     }
   ],
   "funksiyalar": [
@@ -213,6 +219,24 @@
       ]
     },
     {
+      "id": "quloq_uygonish",
+      "guruh": "muloqot",
+      "nom": "Kompyuterda ovoz bilan chaqirish (\"Watson\")",
+      "qisqa": "Mikrofon orqali agent ismini aytib buyruq berish va javob eshitish.",
+      "qurish_usd": 120,
+      "oylik_xizmat_usd": 22,
+      "ai_oylik_usd": 6,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "kompyuter_ulagich",
+      "kalit_sozlar": [
+        "quloq",
+        "uygonish",
+        "mikrofon",
+        "karnay",
+        "ovoz bilan chaqirish"
+      ]
+    },
+    {
       "id": "quloq_yigilish",
       "guruh": "muloqot",
       "nom": "Yig'ilish va qo'ng'iroqlarni yozib xulosa qilish",
@@ -227,7 +251,6 @@
         "uchrashuv",
         "meet",
         "zoom",
-        "quloq",
         "eshitish"
       ]
     },
@@ -247,6 +270,89 @@
         "konsultant",
         "avtojavob",
         "sotuv"
+      ]
+    },
+    {
+      "id": "uch_til",
+      "guruh": "muloqot",
+      "nom": "Uch tilda muloqot (o'zbek, rus, ingliz)",
+      "qisqa": "Mijoz qaysi tilda yozsa, agent o'sha tilda ravon javob beradi.",
+      "qurish_usd": 35,
+      "oylik_xizmat_usd": 8,
+      "ai_oylik_usd": 5,
+      "ai_turi": "toliq_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "til",
+        "ruscha",
+        "inglizcha",
+        "tarjima",
+        "3 til"
+      ]
+    },
+    {
+      "id": "guruh_xulosa",
+      "guruh": "muloqot",
+      "nom": "Telegram guruhlarni o'qib xulosa qilish",
+      "qisqa": "Ishchi guruhlardagi yozishmalarni saralab kunlik qisqa xulosa chiqaradi.",
+      "qurish_usd": 65,
+      "oylik_xizmat_usd": 15,
+      "ai_oylik_usd": 9,
+      "ai_turi": "toliq_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "guruh",
+        "chatlar xulosasi",
+        "telegram guruh"
+      ]
+    },
+    {
+      "id": "pochta_xulosa",
+      "guruh": "muloqot",
+      "nom": "Elektron pochta xatlarini saralash va xulosa",
+      "qisqa": "Muhim xatlarni ajratib beradi va keraksiz xabarlarni filtrlaydi.",
+      "qurish_usd": 55,
+      "oylik_xizmat_usd": 12,
+      "ai_oylik_usd": 6,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "pochta",
+        "gmail",
+        "email",
+        "xatlar"
+      ]
+    },
+    {
+      "id": "javobsiz_nazorat",
+      "guruh": "muloqot",
+      "nom": "Javobsiz qolgan suhbatlarni eslatish",
+      "qisqa": "Javob berilmay qolib ketgan mijoz va hamkor xabarlarini eslatadi.",
+      "qurish_usd": 40,
+      "oylik_xizmat_usd": 8,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "javobsiz",
+        "eslatish",
+        "qolib ketgan"
+      ]
+    },
+    {
+      "id": "javob_qoralama",
+      "guruh": "muloqot",
+      "nom": "Suhbatga tayyor javob qoralamasi yozish",
+      "qisqa": "Sizning yozish uslubingizda tayyor javob matnini taklif qiladi.",
+      "qurish_usd": 50,
+      "oylik_xizmat_usd": 12,
+      "ai_oylik_usd": 7,
+      "ai_turi": "toliq_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "qoralama",
+        "javob yozish",
+        "uslub"
       ]
     },
     {
@@ -360,6 +466,122 @@
       ]
     },
     {
+      "id": "kalendar_brif",
+      "guruh": "biznes",
+      "nom": "Kalendar va uchrashuv oldidan qisqa ma'lumot",
+      "qisqa": "Uchrashuvdan 15 daqiqa oldin suhbatdosh va mavzu haqida eslatma beradi.",
+      "qurish_usd": 65,
+      "oylik_xizmat_usd": 14,
+      "ai_oylik_usd": 5,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "kalendar",
+        "taqvim",
+        "uchrashuv oldidan"
+      ]
+    },
+    {
+      "id": "uchrashuv_muddat",
+      "guruh": "biznes",
+      "nom": "Uchrashuvdan chiqqan vazifa va muddat nazorati",
+      "qisqa": "Kelishilgan topshiriqlarni muddati kelganda eslatib tekshiradi.",
+      "qurish_usd": 55,
+      "oylik_xizmat_usd": 12,
+      "ai_oylik_usd": 4,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "muddat",
+        "dedlayn",
+        "uchrashuv vazifa"
+      ]
+    },
+    {
+      "id": "talab_yigish",
+      "guruh": "biznes",
+      "nom": "Jamoa va mijoz so'rovlarini yig'ib tartiblash",
+      "qisqa": "Yozilgan shikoyat va takliflarni yig'ib tasdiqlashga tayyorlab beradi.",
+      "qurish_usd": 75,
+      "oylik_xizmat_usd": 16,
+      "ai_oylik_usd": 6,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "talab",
+        "taklif yigish",
+        "shikoyat",
+        "sorovlar"
+      ]
+    },
+    {
+      "id": "moliya_limit",
+      "guruh": "biznes",
+      "nom": "Shaxsiy moliya, byudjet va xarajat limiti",
+      "qisqa": "Kirim-chiqim, oylik chegara va haftalik xarajat xulosasini yuritadi.",
+      "qurish_usd": 65,
+      "oylik_xizmat_usd": 12,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "moliya",
+        "hamyon",
+        "limit",
+        "xarajat",
+        "byudjet"
+      ]
+    },
+    {
+      "id": "avto_tolov",
+      "guruh": "biznes",
+      "nom": "Tasdiqlangan xizmatlar uchun avtomatik to'lov",
+      "qisqa": "Faqat siz tasdiqlagan chegarada takroriy to'lovlarni xavfsiz bajaradi.",
+      "qurish_usd": 130,
+      "oylik_xizmat_usd": 22,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "kompyuter_ulagich",
+      "kalit_sozlar": [
+        "karta tolov",
+        "avto tolov",
+        "obuna tolov"
+      ]
+    },
+    {
+      "id": "sotuv_mashqi",
+      "guruh": "biznes",
+      "nom": "Sotuv bo'yicha suhbat va mashq yordamchisi",
+      "qisqa": "Xodimlarga mijoz e'tirozlari bilan ishlash va sotuv ssenariylarini o'rgatadi.",
+      "qurish_usd": 70,
+      "oylik_xizmat_usd": 15,
+      "ai_oylik_usd": 10,
+      "ai_turi": "toliq_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "sotuv mashq",
+        "etiroz",
+        "skript",
+        "trening"
+      ]
+    },
+    {
+      "id": "tejalgan_vaqt",
+      "guruh": "biznes",
+      "nom": "Haftalik va oylik samaradorlik hisoboti",
+      "qisqa": "Agent qancha vaqt tejagani va qancha ish bajarganini hisoblab beradi.",
+      "qurish_usd": 35,
+      "oylik_xizmat_usd": 8,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "tejalgan vaqt",
+        "samaradorlik",
+        "haftalik natija"
+      ]
+    },
+    {
       "id": "rasm_yaratish",
       "guruh": "kontent",
       "nom": "Chiroyli rasm va banner yasash",
@@ -450,6 +672,108 @@
       ]
     },
     {
+      "id": "instagram_direkt",
+      "guruh": "kontent",
+      "nom": "Instagram xabarlari va murojaatlar bilan ishlash",
+      "qisqa": "Direct murojaatlarini qabul qiladi, mijoz ma'lumotini yozib boradi.",
+      "qurish_usd": 85,
+      "oylik_xizmat_usd": 18,
+      "ai_oylik_usd": 10,
+      "ai_turi": "toliq_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "instagram direct",
+        "direkt",
+        "murojaat",
+        "lid"
+      ]
+    },
+    {
+      "id": "reklama_nazorat",
+      "guruh": "kontent",
+      "nom": "Reklama natijasi va xarajatlarni kuzatish",
+      "qisqa": "Target reklama sarfi va kelayotgan arizalar sonini har kuni tekshiradi.",
+      "qurish_usd": 75,
+      "oylik_xizmat_usd": 16,
+      "ai_oylik_usd": 5,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "reklama",
+        "target",
+        "byudjet reklama",
+        "statistika reklama"
+      ]
+    },
+    {
+      "id": "karusel_post",
+      "guruh": "kontent",
+      "nom": "Instagram karusel va sotuv matnlari tayyorlash",
+      "qisqa": "Mavzu asosida slaydma-slayd karusel g'oyasi, sarlavha va matn yozadi.",
+      "qurish_usd": 70,
+      "oylik_xizmat_usd": 15,
+      "ai_oylik_usd": 9,
+      "ai_turi": "toliq_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "karusel",
+        "kopirayting",
+        "slayd post",
+        "kontent reja"
+      ]
+    },
+    {
+      "id": "ai_yangilik_kanal",
+      "guruh": "kontent",
+      "nom": "Yangiliklarni yig'ib kanal uchun tayyor post qilish",
+      "qisqa": "Ishonchli manbalardan yangilik topib tabiiy o'zbekcha post tayyorlaydi.",
+      "qurish_usd": 80,
+      "oylik_xizmat_usd": 18,
+      "ai_oylik_usd": 10,
+      "ai_turi": "toliq_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "yangiliklar",
+        "kanal post",
+        "manba",
+        "topilma"
+      ]
+    },
+    {
+      "id": "hujjat_va_taqdimot",
+      "guruh": "kontent",
+      "nom": "PDF, Word, Excel va taqdimot tayyorlash/o'qish",
+      "qisqa": "Istalgan hujjatni o'qib beradi hamda tayyor chiroyli PDF/slayd yasaydi.",
+      "qurish_usd": 90,
+      "oylik_xizmat_usd": 18,
+      "ai_oylik_usd": 7,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "pdf",
+        "word",
+        "taqdimot",
+        "pptx",
+        "hujjat yasash"
+      ]
+    },
+    {
+      "id": "audio_dars_yozish",
+      "guruh": "kontent",
+      "nom": "Matndan ovozli dars va audiokitob yasash",
+      "qisqa": "Uzun matn yoki darslikni tiniq ovozli faylga aylantirib beradi.",
+      "qurish_usd": 95,
+      "oylik_xizmat_usd": 20,
+      "ai_oylik_usd": 12,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "audio dars",
+        "audiokitob",
+        "ovozga otkazish"
+      ]
+    },
+    {
       "id": "brauzer_kirish",
       "guruh": "kompyuter",
       "nom": "Shaxsiy sayt va hisoblarga kirib ishlash",
@@ -522,6 +846,73 @@
       ]
     },
     {
+      "id": "bulut_disk_yig",
+      "guruh": "kompyuter",
+      "nom": "Fayllarni bulut xotiraga tartibli joylash",
+      "qisqa": "Hujjatlarni Google Disk papkalariga takrorsiz va tartibli yig'ib boradi.",
+      "qurish_usd": 65,
+      "oylik_xizmat_usd": 14,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "google disk",
+        "drive",
+        "fayl yigish",
+        "bulut xotira"
+      ]
+    },
+    {
+      "id": "eski_excel_oqish",
+      "guruh": "kompyuter",
+      "nom": "Eski va murakkab Excel fayllarni o'qish",
+      "qisqa": "Eski formatdagi jadvallar va hisob kitoblarni xatosiz tahlil qiladi.",
+      "qurish_usd": 45,
+      "oylik_xizmat_usd": 10,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "eski excel",
+        "xls",
+        "murakkab jadval"
+      ]
+    },
+    {
+      "id": "fokus_tavsiya",
+      "guruh": "kompyuter",
+      "nom": "Ish vaqti va diqqatni jamlash tavsiyasi",
+      "qisqa": "Chalg'ish yoki kech ishlash ko'paysa qisqa foydali tavsiya beradi.",
+      "qurish_usd": 60,
+      "oylik_xizmat_usd": 12,
+      "ai_oylik_usd": 3,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "kompyuter_ulagich",
+      "kalit_sozlar": [
+        "fokus",
+        "diqqat",
+        "chalgish",
+        "ekran vaqti"
+      ]
+    },
+    {
+      "id": "kamera_qoriq",
+      "guruh": "kompyuter",
+      "nom": "Kompyuterga begona tegsa kameradan ogohlantirish",
+      "qisqa": "Siz yo'qligingizda kompyuterga begona odam tegsa suratga olib xabar beradi.",
+      "qurish_usd": 85,
+      "oylik_xizmat_usd": 15,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "kompyuter_ulagich",
+      "kalit_sozlar": [
+        "qoriq",
+        "kamera",
+        "begona",
+        "xavfsizlik kamera"
+      ]
+    },
+    {
       "id": "xotira_mentor",
       "guruh": "himoya",
       "nom": "Shaxsiy bilimlar va tajriba xotirasi",
@@ -555,6 +946,87 @@
         "qalqon",
         "sir",
         "yashirish"
+      ]
+    },
+    {
+      "id": "raqam_tasdiq",
+      "guruh": "himoya",
+      "nom": "Har bir raqamni manba bilan tekshirish",
+      "qisqa": "Hisobotlarda taxminiy raqam yozmaydi — faqat tekshirilgan manbadan oladi.",
+      "qurish_usd": 50,
+      "oylik_xizmat_usd": 12,
+      "ai_oylik_usd": 5,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "raqam tekshir",
+        "manba",
+        "aniqlik"
+      ]
+    },
+    {
+      "id": "tushunish_tasdiq",
+      "guruh": "himoya",
+      "nom": "Ishdan oldin rejani qisqa tasdiqlatish",
+      "qisqa": "Vazifani qanday tushunganini avval bir qatorda aytib xatoning oldini oladi.",
+      "qurish_usd": 40,
+      "oylik_xizmat_usd": 10,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "tushunish",
+        "reja aytish",
+        "tasdiq"
+      ]
+    },
+    {
+      "id": "tungi_navbat",
+      "guruh": "himoya",
+      "nom": "Kechasi mustaqil ishlab ertalab hisobot berish",
+      "qisqa": "Belgilangan katta ishlarni tunda bajarib, ertalab tayyor natija chiqaradi.",
+      "qurish_usd": 110,
+      "oylik_xizmat_usd": 22,
+      "ai_oylik_usd": 12,
+      "ai_turi": "toliq_ai",
+      "server_talabi": "bulut_pullik",
+      "kalit_sozlar": [
+        "tungi ish",
+        "navbat",
+        "kechasi",
+        "ertalabgacha"
+      ]
+    },
+    {
+      "id": "xato_tuzatish",
+      "guruh": "himoya",
+      "nom": "O'z xatolarini kuzatish va qayta tekshirish",
+      "qisqa": "Ish jarayonidagi xatolarni aniqlab keyingi safar takrorlanmasligini ta'minlaydi.",
+      "qurish_usd": 70,
+      "oylik_xizmat_usd": 15,
+      "ai_oylik_usd": 5,
+      "ai_turi": "qisman_ai",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "xato kuzatish",
+        "ozini tuzatish",
+        "audit"
+      ]
+    },
+    {
+      "id": "zaxira_va_test",
+      "guruh": "himoya",
+      "nom": "Kunlik zaxira nusxa va oylik xavfsizlik sinovi",
+      "qisqa": "Barcha ma'lumotlarni har kuni xavfsiz saqlaydi va himoyani muntazam tekshiradi.",
+      "qurish_usd": 55,
+      "oylik_xizmat_usd": 12,
+      "ai_oylik_usd": 0,
+      "ai_turi": "aisiz",
+      "server_talabi": "bulut_bepul",
+      "kalit_sozlar": [
+        "zaxira",
+        "backup",
+        "xavfsizlik sinov"
       ]
     }
   ]

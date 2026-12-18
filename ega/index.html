@@ -152,6 +152,16 @@
       color: var(--muted);
     }
     .sync-badge.live { background: var(--sage-soft); color: var(--sage); }
+    .owner-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
     .sync-dot {
       width: 7px;
       height: 7px;
@@ -643,6 +653,90 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .row strong { font-weight: 600; }
 
+    .tarkib-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .tarkib-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tarkib-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tarkib-tabs {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+    .tarkib-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tarkib-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+    .tarkib-sec {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .tarkib-sec:last-child { margin-bottom: 0; }
+    .tarkib-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .tarkib-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tarkib-list {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tarkib-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .tarkib-row span { color: var(--muted); line-height: 1.35; }
+    .tarkib-row strong { font-weight: 600; white-space: nowrap; }
+    .mb-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--subtle);
+      text-align: right;
+    }
+
     .profit-box {
       margin-top: 14px;
       padding: 13px 14px;
@@ -843,6 +937,7 @@
           <h1>Agent Narx va Server Hisoblagichi</h1>
           <div class="subtitle-row">
             <p>Mijoz bilan suhbatda agent narxi, AI sarfi va kompyuter talabini tez chiqaring</p>
+            <span class="owner-pill">Boshqaruv rejimi (Egasi)</span>
             <span class="sync-badge" id="syncBadge"><span class="sync-dot"></span><span id="syncText">Yuklanmoqda</span></span>
           </div>
         </div>
@@ -980,6 +1075,18 @@
             </div>
           </div>
 
+          <div class="tarkib-box tabular" id="tarkibBox">
+            <div class="tarkib-head">
+              <span class="tarkib-title">Nimaga ketadi — batafsil</span>
+              <div class="tarkib-tabs" id="tarkibTabs">
+                <button type="button" class="tarkib-tab active" data-ttab="oylik">Oylik tarkibi</button>
+                <button type="button" class="tarkib-tab" data-ttab="qurish">O'rnatish tarkibi</button>
+              </div>
+            </div>
+            <div id="tarkibBody"></div>
+          </div>
+          <div class="mb-note tabular" id="mbKursIzoh"></div>
+
           <div class="profit-box tabular" id="ichkiFoydaBox">
             <div class="profit-head">
               <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -1060,7 +1167,7 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <script id="katalog-zaxira" type="application/json">{"versiya": 1, "valyuta": "USD", "kurs_uzs": 12900, "sozlamalar": {"bepul_server": {"nom": "Bepul bulutli server (Oracle, 0$)", "oylik_usd": 0, "cpu": "4 yadro", "ram_gb": 24, "ssd_gb": 100, "izoh": "Doim yoniq turadigan alohida bulut serveri — boshlang'ich va o'rtacha ishlar uchun 0$."}, "pullik_server": {"nom": "Pullik kuchli bulutli server", "oylik_usd": 10, "cpu": "4 yadro", "ram_gb": 8, "ssd_gb": 80, "izoh": "Video qayta ishlash yoki ko'p foydalanuvchi yuklamasi uchun barqaror pullik bulut."}, "ulagich_kompyuter": {"nom": "Oddiy kompyuter + kichik ulagich", "cpu": "4 yadro (Apple M1 yoki Intel Core i5)", "ram_gb": 8, "ssd_gb": 30, "gpu": "Shart emas", "internet": "Kamida 20 Mbit/s, ish vaqtida yoniq bo'lishi kerak", "izoh": "Shaxsiy saytlar, brauzer oynalari yoki kompyuterdagi fayllar bilan ishlash uchun."}, "kuchli_kompyuter": {"nom": "Kuchli ishchi kompyuter kerak", "cpu": "8 yadro (Apple M2 yoki Intel Core i7)", "ram_gb": 16, "ssd_gb": 100, "gpu": "Ma'qul (video va ekran tahlili uchun)", "internet": "Kamida 50 Mbit/s barqaror internet", "izoh": "Ekranni ko'rib sichqoncha bilan ishlash va og'ir mahalliy amallar uchun."}, "faollik": {"kam": {"nom": "Kam (kuniga 30 tagacha ish)", "koeff": 0.6}, "ortacha": {"nom": "O'rtacha (kuniga 100 tagacha ish)", "koeff": 1.0}, "kop": {"nom": "Ko'p (kuniga 300+ ish)", "koeff": 1.8}}, "jamoa": {"yakka": {"nom": "1 kishi (faqat o'zi)", "xizmat_qoshimcha_usd": 0, "ai_koeff": 1.0}, "kichik": {"nom": "2-5 kishi (kichik jamoa)", "xizmat_qoshimcha_usd": 35, "ai_koeff": 1.25}, "katta": {"nom": "6+ kishi (katta jamoa)", "xizmat_qoshimcha_usd": 80, "ai_koeff": 1.6}}}, "modellar": [{"id": "watson", "nom": "Shaxsiy yordamchi (Watson)", "qisqa": "Telegramda gaplashadi, ovozni tushunadi, kunlik hisobot va uchrashuvlarni yuritadi.", "kim_uchun": "Rahbarlar va shaxsiy nazorat uchun", "baza_qurish_usd": 250, "baza_xizmat_usd": 60, "baza_ai_usd": 15, "boshlangich_funksiyalar": ["telegram_chat", "ovoz_matn", "ovoz_javob", "brifing_reja", "xotira_mentor", "xavfsizlik_qalqoni"]}, {"id": "smm", "nom": "SMM va kontent agenti (Harley)", "qisqa": "Instagram va Telegram uchun matn, rasm va kontent reja tayyorlaydi, raqiblarni kuzatadi.", "kim_uchun": "Marketing va savdo sahifalari uchun", "baza_qurish_usd": 300, "baza_xizmat_usd": 70, "baza_ai_usd": 18, "boshlangich_funksiyalar": ["telegram_chat", "rasm_yaratish", "raqib_kuzatuv", "jadval_crm", "xavfsizlik_qalqoni"]}, {"id": "video", "nom": "Video va Reels agenti (Jumavoy)", "qisqa": "Videoni yuklaydi, tahlil qiladi, kesadi, subtitr qo'yadi va nashrga tayyorlaydi.", "kim_uchun": "Instagram, YouTube va TikTok jamoalari uchun", "baza_qurish_usd": 380, "baza_xizmat_usd": 85, "baza_ai_usd": 22, "boshlangich_funksiyalar": ["telegram_chat", "video_qayta_ishlash", "video_tahlil", "rasm_yaratish", "xavfsizlik_qalqoni"]}, {"id": "maxsus", "nom": "Noldan maxsus agent", "qisqa": "Faqat siz belgilagan ishlarni bajaradigan, noldan yig'iladigan moslashuvchan agent.", "kim_uchun": "Aniq bitta vazifa yoki maxsus biznes jarayon uchun", "baza_qurish_usd": 150, "baza_xizmat_usd": 40, "baza_ai_usd": 0, "boshlangich_funksiyalar": ["jadval_crm"]}], "guruhlar": [{"id": "muloqot", "nom": "Muloqot va Ovoz", "izoh": "Telegramda yozishish, ovoz tushunish va uchrashuv yozish"}, {"id": "biznes", "nom": "Biznes, Savdo va Nazorat", "izoh": "Jadvallar, kassa, hisobotlar va xodimlar nazorati"}, {"id": "kontent", "nom": "Kontent, Rasm va Video", "izoh": "Rasm yasash, video kesish, sayt va raqib tahlili"}, {"id": "kompyuter", "nom": "Kompyuter va Brauzer ishlari", "izoh": "Mijozning kompyuteridagi dastur va oynalarda ishlash"}, {"id": "himoya", "nom": "Xotira va Himoya", "izoh": "Bilimlar xotirasi va agent kodini yashirish himoyasi"}], "funksiyalar": [{"id": "telegram_chat", "guruh": "muloqot", "nom": "Telegramda savol-javob va boshqaruv", "qisqa": "Bot orqali yozishma, buyruq berish va tayyor javob olish.", "qurish_usd": 40, "oylik_xizmat_usd": 10, "ai_oylik_usd": 6, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["telegram", "bot", "chat", "yozishma", "savol-javob"]}, {"id": "ovoz_matn", "guruh": "muloqot", "nom": "Ovozli xabarni matnga aylantirish", "qisqa": "Yuborilgan ovozli xabarlarni o'qib tushunadi va yozib oladi.", "qurish_usd": 35, "oylik_xizmat_usd": 8, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["ovoz", "golos", "audio", "tushunish", "ovozli"]}, {"id": "ovoz_javob", "guruh": "muloqot", "nom": "Ovozli javob qaytarish", "qisqa": "Agent o'zi chiroyli ovozda gapirib javob qaytaradi.", "qurish_usd": 45, "oylik_xizmat_usd": 10, "ai_oylik_usd": 7, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["ovozda javob", "gapirib", "ovozli javob"]}, {"id": "quloq_yigilish", "guruh": "muloqot", "nom": "Yig'ilish va qo'ng'iroqlarni yozib xulosa qilish", "qisqa": "Onlayn uchrashuvni eshitib boradi va asosiy qarorlarni chiqaradi.", "qurish_usd": 110, "oylik_xizmat_usd": 20, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["yigilish", "uchrashuv", "meet", "zoom", "quloq", "eshitish"]}, {"id": "mijoz_suhbat", "guruh": "muloqot", "nom": "Mijozlarga 24/7 avtomatik javob berish", "qisqa": "Kelgan savollarga kechayu kunduz muloyim va aniq javob qaytaradi.", "qurish_usd": 90, "oylik_xizmat_usd": 20, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["mijoz", "24/7", "konsultant", "avtojavob", "sotuv"]}, {"id": "jadval_crm", "guruh": "biznes", "nom": "Google Jadval va mijozlar bazasiga yozish", "qisqa": "Buyurtmalar va mijoz ma'lumotlarini avtomatik jadvalga tushiradi.", "qurish_usd": 60, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["jadval", "sheets", "excel", "crm", "baza", "royxat"]}, {"id": "hisobot_eslatma", "guruh": "biznes", "nom": "Kunlik tayyor hisobot va eslatma", "qisqa": "Har kuni belgilangan soatda raqamlarni jamlab hisobot yuboradi.", "qurish_usd": 45, "oylik_xizmat_usd": 10, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["hisobot", "eslatma", "kunlik", "statistika", "sana"]}, {"id": "kassa_ombor", "guruh": "biznes", "nom": "Kassa va ombor dasturi bilan ishlash", "qisqa": "Savdo, mahsulot qoldig'i va kassa raqamlarini tekshirib beradi.", "qurish_usd": 120, "oylik_xizmat_usd": 25, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["kassa", "ombor", "savdo", "qoldiq", "mahsulot"]}, {"id": "tolov_qabul", "guruh": "biznes", "nom": "To'lovlarni kuzatish va chek tasdiqlash", "qisqa": "Tushgan to'lovlar va cheklarni tekshirib jadvalda belgilaydi.", "qurish_usd": 80, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["tolov", "chek", "kirim", "pul", "payme", "click"]}, {"id": "brifing_reja", "guruh": "biznes", "nom": "Ertalabki shaxsiy reja va nazorat", "qisqa": "Kun boshida muhim ishlarni eslatadi va kechqurun yakun so'raydi.", "qurish_usd": 70, "oylik_xizmat_usd": 15, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["brifing", "reja", "ertalab", "vazifa", "kunlik reja"]}, {"id": "xodim_nazorat", "guruh": "biznes", "nom": "Boshqa agentlar va xodimlarni kuzatish", "qisqa": "Jamoa va boshqa botlarning ish holatini bitta joydan kuzatib boradi.", "qurish_usd": 95, "oylik_xizmat_usd": 20, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["xodim", "nazorat", "jamoa", "kuzatish", "boshqaruv"]}, {"id": "rasm_yaratish", "guruh": "kontent", "nom": "Chiroyli rasm va banner yasash", "qisqa": "Post, reklama va muqova uchun tayyor rasmlar yaratadi.", "qurish_usd": 85, "oylik_xizmat_usd": 18, "ai_oylik_usd": 14, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["rasm", "banner", "dizayn", "post", "smm", "harley"]}, {"id": "video_qayta_ishlash", "guruh": "kontent", "nom": "Videoni kesish va subtitr qo'yish", "qisqa": "Videodan qisqa Reels qirqadi, matn va subtitr yozib tayyorlaydi.", "qurish_usd": 120, "oylik_xizmat_usd": 25, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_pullik", "kalit_sozlar": ["video", "reels", "subtitr", "montaj", "kesish", "jumavoy"]}, {"id": "video_tahlil", "guruh": "kontent", "nom": "Videoni ko'rib ma'nosini tahlil qilish", "qisqa": "Yuborilgan videoni ko'rib g'oyasi, ssenariysi va matnini chiqaradi.", "qurish_usd": 95, "oylik_xizmat_usd": 20, "ai_oylik_usd": 15, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["video tahlil", "reels tahlil", "ssenariy", "korish"]}, {"id": "sayt_ochish", "guruh": "kontent", "nom": "Tayyor sahifa va sayt yasab chiqarish", "qisqa": "So'rov bo'yicha chiroyli sahifa yoki hisob-kitob oynasi yaratadi.", "qurish_usd": 140, "oylik_xizmat_usd": 25, "ai_oylik_usd": 10, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["sayt", "landing", "dashboard", "sahifa", "web"]}, {"id": "raqib_kuzatuv", "guruh": "kontent", "nom": "Raqiblar sahifasi va narxini kuzatish", "qisqa": "Raqiblarning yangi postlari va takliflarini kuzatib xabar beradi.", "qurish_usd": 80, "oylik_xizmat_usd": 18, "ai_oylik_usd": 4, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["raqib", "kuzatuv", "instagram", "analiz"]}, {"id": "brauzer_kirish", "guruh": "kompyuter", "nom": "Shaxsiy sayt va hisoblarga kirib ishlash", "qisqa": "Mijozning kompyuteridagi brauzer orqali kabinetlarga kirib ish bajaradi.", "qurish_usd": 110, "oylik_xizmat_usd": 20, "ai_oylik_usd": 6, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["brauzer", "chrome", "kabinet", "avto kirish", "portal"]}, {"id": "ekran_boshqaruv", "guruh": "kompyuter", "nom": "Ekranni ko'rib sichqoncha bilan ishlash", "qisqa": "Kompyuter ekranini ko'rib tugmalarni bosadi va odamdek dasturlarda ishlaydi.", "qurish_usd": 150, "oylik_xizmat_usd": 30, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "kompyuter_kuchli", "kalit_sozlar": ["ekran", "sichqoncha", "bosish", "kompyuterda", "dasturni bosish"]}, {"id": "telefon_nazorat", "guruh": "kompyuter", "nom": "Telefon orqali qo'ng'iroq va xabarlar", "qisqa": "Ulangan telefon bilan ishlash va qo'ng'iroq holatini kuzatish.", "qurish_usd": 130, "oylik_xizmat_usd": 25, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["telefon", "qongiroq", "sms", "android", "iphone"]}, {"id": "lokal_fayllar", "guruh": "kompyuter", "nom": "Kompyuterdagi fayl va dasturlarni boshqarish", "qisqa": "Kompyuter papkalaridagi hujjatlarni tartiblash va dasturlarni ochish.", "qurish_usd": 90, "oylik_xizmat_usd": 18, "ai_oylik_usd": 4, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["fayl", "papka", "kompyuter fayl", "hujjat", "mac"]}, {"id": "xotira_mentor", "guruh": "himoya", "nom": "Shaxsiy bilimlar va tajriba xotirasi", "qisqa": "Mijozga mos tajriba, uslub va javob qoidalarini doim eslab yuradi.", "qurish_usd": 110, "oylik_xizmat_usd": 25, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["xotira", "mentor", "bilim", "baza", "uslub"]}, {"id": "xavfsizlik_qalqoni", "guruh": "himoya", "nom": "Kod va bazani yashirish himoyasi", "qisqa": "Agent ichki tuzilishini va maxfiy ma'lumotlarni hech kimga aytmaslik himoyasi.", "qurish_usd": 60, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["himoya", "xavfsizlik", "qalqon", "sir", "yashirish"]}]}</script>
+  <script id="katalog-zaxira" type="application/json">{"versiya": 2, "valyuta": "USD", "kurs_uzs": 12168.34, "kurs_sana": "2026-12-18", "kurs_manba": "Markaziy bank (cbu.uz)", "sozlamalar": {"bepul_server": {"nom": "Bepul bulutli server (Oracle, 0$)", "oylik_usd": 0, "cpu": "4 yadro", "ram_gb": 24, "ssd_gb": 100, "izoh": "Doim yoniq turadigan alohida bulut serveri — boshlang'ich va o'rtacha ishlar uchun 0$."}, "pullik_server": {"nom": "Pullik kuchli bulutli server", "oylik_usd": 10, "cpu": "4 yadro", "ram_gb": 8, "ssd_gb": 80, "izoh": "Video qayta ishlash yoki ko'p foydalanuvchi yuklamasi uchun barqaror pullik bulut."}, "ulagich_kompyuter": {"nom": "Oddiy kompyuter + kichik ulagich", "cpu": "4 yadro (Apple M1 yoki Intel Core i5)", "ram_gb": 8, "ssd_gb": 30, "gpu": "Shart emas", "internet": "Kamida 20 Mbit/s, ish vaqtida yoniq bo'lishi kerak", "izoh": "Shaxsiy saytlar, brauzer oynalari yoki kompyuterdagi fayllar bilan ishlash uchun."}, "kuchli_kompyuter": {"nom": "Kuchli ishchi kompyuter kerak", "cpu": "8 yadro (Apple M2 yoki Intel Core i7)", "ram_gb": 16, "ssd_gb": 100, "gpu": "Ma'qul (video va ekran tahlili uchun)", "internet": "Kamida 50 Mbit/s barqaror internet", "izoh": "Ekranni ko'rib sichqoncha bilan ishlash va og'ir mahalliy amallar uchun."}, "faollik": {"kam": {"nom": "Kam (kuniga 30 tagacha ish)", "koeff": 0.6}, "ortacha": {"nom": "O'rtacha (kuniga 100 tagacha ish)", "koeff": 1.0}, "kop": {"nom": "Ko'p (kuniga 300+ ish)", "koeff": 1.8}}, "jamoa": {"yakka": {"nom": "1 kishi (faqat o'zi)", "xizmat_qoshimcha_usd": 0, "ai_koeff": 1.0}, "kichik": {"nom": "2-5 kishi (kichik jamoa)", "xizmat_qoshimcha_usd": 35, "ai_koeff": 1.25}, "katta": {"nom": "6+ kishi (katta jamoa)", "xizmat_qoshimcha_usd": 80, "ai_koeff": 1.6}}}, "modellar": [{"id": "watson", "nom": "Shaxsiy yordamchi (Watson)", "qisqa": "Telegramda gaplashadi, ovozni tushunadi, kunlik hisobot, kalendar va uchrashuvlarni yuritadi.", "kim_uchun": "Rahbarlar va shaxsiy nazorat uchun", "baza_qurish_usd": 250, "baza_xizmat_usd": 60, "baza_ai_usd": 15, "boshlangich_funksiyalar": ["telegram_chat", "ovoz_matn", "ovoz_javob", "brifing_reja", "kalendar_brif", "hujjat_va_taqdimot", "xotira_mentor", "xavfsizlik_qalqoni"]}, {"id": "smm", "nom": "SMM va kontent agenti (Harley)", "qisqa": "Instagram va Telegram uchun matn, rasm va kontent reja tayyorlaydi, raqiblarni kuzatadi.", "kim_uchun": "Marketing va savdo sahifalari uchun", "baza_qurish_usd": 300, "baza_xizmat_usd": 70, "baza_ai_usd": 18, "boshlangich_funksiyalar": ["telegram_chat", "rasm_yaratish", "karusel_post", "instagram_direkt", "raqib_kuzatuv", "jadval_crm", "xavfsizlik_qalqoni"]}, {"id": "video", "nom": "Video va Reels agenti (Jumavoy)", "qisqa": "Videoni yuklaydi, tahlil qiladi, kesadi, subtitr qo'yadi va nashrga tayyorlaydi.", "kim_uchun": "Instagram, YouTube va TikTok jamoalari uchun", "baza_qurish_usd": 380, "baza_xizmat_usd": 85, "baza_ai_usd": 22, "boshlangich_funksiyalar": ["telegram_chat", "video_qayta_ishlash", "video_tahlil", "rasm_yaratish", "xavfsizlik_qalqoni"]}, {"id": "maxsus", "nom": "Noldan maxsus agent", "qisqa": "Faqat siz belgilagan ishlarni bajaradigan, noldan yig'iladigan moslashuvchan agent.", "kim_uchun": "Aniq bitta vazifa yoki maxsus biznes jarayon uchun", "baza_qurish_usd": 150, "baza_xizmat_usd": 40, "baza_ai_usd": 0, "boshlangich_funksiyalar": ["jadval_crm"]}], "guruhlar": [{"id": "muloqot", "nom": "Muloqot, Ovoz va Xatlar", "izoh": "Telegramda yozishish, ovoz, guruhlar, pochta va uchrashuvlar"}, {"id": "biznes", "nom": "Biznes, Savdo va Moliya", "izoh": "Jadvallar, kassa, kalendar, moliya limiti va jamoa nazorati"}, {"id": "kontent", "nom": "Kontent, Rasm, Video va Hujjat", "izoh": "Rasm, video, hujjat, taqdimot, reklama va kanal yuritish"}, {"id": "kompyuter", "nom": "Kompyuter, Brauzer va Fayllar", "izoh": "Mijozning kompyuteri, brauzer oynasi, disk va himoya kamerasi"}, {"id": "himoya", "nom": "Xotira, Himoya va Avtonomlik", "izoh": "Bilim xotirasi, xatolarni tekshirish, tungi ish va sir himoyasi"}], "funksiyalar": [{"id": "telegram_chat", "guruh": "muloqot", "nom": "Telegramda savol-javob va boshqaruv", "qisqa": "Bot orqali yozishma, buyruq berish va tayyor javob olish.", "qurish_usd": 40, "oylik_xizmat_usd": 10, "ai_oylik_usd": 6, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["telegram", "bot", "chat", "yozishma", "savol-javob"]}, {"id": "ovoz_matn", "guruh": "muloqot", "nom": "Ovozli xabarni matnga aylantirish", "qisqa": "Yuborilgan ovozli xabarlarni o'qib tushunadi va yozib oladi.", "qurish_usd": 35, "oylik_xizmat_usd": 8, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["ovoz", "golos", "audio", "tushunish", "ovozli"]}, {"id": "ovoz_javob", "guruh": "muloqot", "nom": "Ovozli javob qaytarish", "qisqa": "Agent o'zi chiroyli ovozda gapirib javob qaytaradi.", "qurish_usd": 45, "oylik_xizmat_usd": 10, "ai_oylik_usd": 7, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["ovozda javob", "gapirib", "ovozli javob"]}, {"id": "quloq_uygonish", "guruh": "muloqot", "nom": "Kompyuterda ovoz bilan chaqirish (\"Watson\")", "qisqa": "Mikrofon orqali agent ismini aytib buyruq berish va javob eshitish.", "qurish_usd": 120, "oylik_xizmat_usd": 22, "ai_oylik_usd": 6, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["quloq", "uygonish", "mikrofon", "karnay", "ovoz bilan chaqirish"]}, {"id": "quloq_yigilish", "guruh": "muloqot", "nom": "Yig'ilish va qo'ng'iroqlarni yozib xulosa qilish", "qisqa": "Onlayn uchrashuvni eshitib boradi va asosiy qarorlarni chiqaradi.", "qurish_usd": 110, "oylik_xizmat_usd": 20, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["yigilish", "uchrashuv", "meet", "zoom", "eshitish"]}, {"id": "mijoz_suhbat", "guruh": "muloqot", "nom": "Mijozlarga 24/7 avtomatik javob berish", "qisqa": "Kelgan savollarga kechayu kunduz muloyim va aniq javob qaytaradi.", "qurish_usd": 90, "oylik_xizmat_usd": 20, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["mijoz", "24/7", "konsultant", "avtojavob", "sotuv"]}, {"id": "uch_til", "guruh": "muloqot", "nom": "Uch tilda muloqot (o'zbek, rus, ingliz)", "qisqa": "Mijoz qaysi tilda yozsa, agent o'sha tilda ravon javob beradi.", "qurish_usd": 35, "oylik_xizmat_usd": 8, "ai_oylik_usd": 5, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["til", "ruscha", "inglizcha", "tarjima", "3 til"]}, {"id": "guruh_xulosa", "guruh": "muloqot", "nom": "Telegram guruhlarni o'qib xulosa qilish", "qisqa": "Ishchi guruhlardagi yozishmalarni saralab kunlik qisqa xulosa chiqaradi.", "qurish_usd": 65, "oylik_xizmat_usd": 15, "ai_oylik_usd": 9, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["guruh", "chatlar xulosasi", "telegram guruh"]}, {"id": "pochta_xulosa", "guruh": "muloqot", "nom": "Elektron pochta xatlarini saralash va xulosa", "qisqa": "Muhim xatlarni ajratib beradi va keraksiz xabarlarni filtrlaydi.", "qurish_usd": 55, "oylik_xizmat_usd": 12, "ai_oylik_usd": 6, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["pochta", "gmail", "email", "xatlar"]}, {"id": "javobsiz_nazorat", "guruh": "muloqot", "nom": "Javobsiz qolgan suhbatlarni eslatish", "qisqa": "Javob berilmay qolib ketgan mijoz va hamkor xabarlarini eslatadi.", "qurish_usd": 40, "oylik_xizmat_usd": 8, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["javobsiz", "eslatish", "qolib ketgan"]}, {"id": "javob_qoralama", "guruh": "muloqot", "nom": "Suhbatga tayyor javob qoralamasi yozish", "qisqa": "Sizning yozish uslubingizda tayyor javob matnini taklif qiladi.", "qurish_usd": 50, "oylik_xizmat_usd": 12, "ai_oylik_usd": 7, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["qoralama", "javob yozish", "uslub"]}, {"id": "jadval_crm", "guruh": "biznes", "nom": "Google Jadval va mijozlar bazasiga yozish", "qisqa": "Buyurtmalar va mijoz ma'lumotlarini avtomatik jadvalga tushiradi.", "qurish_usd": 60, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["jadval", "sheets", "excel", "crm", "baza", "royxat"]}, {"id": "hisobot_eslatma", "guruh": "biznes", "nom": "Kunlik tayyor hisobot va eslatma", "qisqa": "Har kuni belgilangan soatda raqamlarni jamlab hisobot yuboradi.", "qurish_usd": 45, "oylik_xizmat_usd": 10, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["hisobot", "eslatma", "kunlik", "statistika", "sana"]}, {"id": "kassa_ombor", "guruh": "biznes", "nom": "Kassa va ombor dasturi bilan ishlash", "qisqa": "Savdo, mahsulot qoldig'i va kassa raqamlarini tekshirib beradi.", "qurish_usd": 120, "oylik_xizmat_usd": 25, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["kassa", "ombor", "savdo", "qoldiq", "mahsulot"]}, {"id": "tolov_qabul", "guruh": "biznes", "nom": "To'lovlarni kuzatish va chek tasdiqlash", "qisqa": "Tushgan to'lovlar va cheklarni tekshirib jadvalda belgilaydi.", "qurish_usd": 80, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["tolov", "chek", "kirim", "pul", "payme", "click"]}, {"id": "brifing_reja", "guruh": "biznes", "nom": "Ertalabki shaxsiy reja va nazorat", "qisqa": "Kun boshida muhim ishlarni eslatadi va kechqurun yakun so'raydi.", "qurish_usd": 70, "oylik_xizmat_usd": 15, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["brifing", "reja", "ertalab", "vazifa", "kunlik reja"]}, {"id": "xodim_nazorat", "guruh": "biznes", "nom": "Boshqa agentlar va xodimlarni kuzatish", "qisqa": "Jamoa va boshqa botlarning ish holatini bitta joydan kuzatib boradi.", "qurish_usd": 95, "oylik_xizmat_usd": 20, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["xodim", "nazorat", "jamoa", "kuzatish", "boshqaruv"]}, {"id": "kalendar_brif", "guruh": "biznes", "nom": "Kalendar va uchrashuv oldidan qisqa ma'lumot", "qisqa": "Uchrashuvdan 15 daqiqa oldin suhbatdosh va mavzu haqida eslatma beradi.", "qurish_usd": 65, "oylik_xizmat_usd": 14, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["kalendar", "taqvim", "uchrashuv oldidan"]}, {"id": "uchrashuv_muddat", "guruh": "biznes", "nom": "Uchrashuvdan chiqqan vazifa va muddat nazorati", "qisqa": "Kelishilgan topshiriqlarni muddati kelganda eslatib tekshiradi.", "qurish_usd": 55, "oylik_xizmat_usd": 12, "ai_oylik_usd": 4, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["muddat", "dedlayn", "uchrashuv vazifa"]}, {"id": "talab_yigish", "guruh": "biznes", "nom": "Jamoa va mijoz so'rovlarini yig'ib tartiblash", "qisqa": "Yozilgan shikoyat va takliflarni yig'ib tasdiqlashga tayyorlab beradi.", "qurish_usd": 75, "oylik_xizmat_usd": 16, "ai_oylik_usd": 6, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["talab", "taklif yigish", "shikoyat", "sorovlar"]}, {"id": "moliya_limit", "guruh": "biznes", "nom": "Shaxsiy moliya, byudjet va xarajat limiti", "qisqa": "Kirim-chiqim, oylik chegara va haftalik xarajat xulosasini yuritadi.", "qurish_usd": 65, "oylik_xizmat_usd": 12, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["moliya", "hamyon", "limit", "xarajat", "byudjet"]}, {"id": "avto_tolov", "guruh": "biznes", "nom": "Tasdiqlangan xizmatlar uchun avtomatik to'lov", "qisqa": "Faqat siz tasdiqlagan chegarada takroriy to'lovlarni xavfsiz bajaradi.", "qurish_usd": 130, "oylik_xizmat_usd": 22, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["karta tolov", "avto tolov", "obuna tolov"]}, {"id": "sotuv_mashqi", "guruh": "biznes", "nom": "Sotuv bo'yicha suhbat va mashq yordamchisi", "qisqa": "Xodimlarga mijoz e'tirozlari bilan ishlash va sotuv ssenariylarini o'rgatadi.", "qurish_usd": 70, "oylik_xizmat_usd": 15, "ai_oylik_usd": 10, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["sotuv mashq", "etiroz", "skript", "trening"]}, {"id": "tejalgan_vaqt", "guruh": "biznes", "nom": "Haftalik va oylik samaradorlik hisoboti", "qisqa": "Agent qancha vaqt tejagani va qancha ish bajarganini hisoblab beradi.", "qurish_usd": 35, "oylik_xizmat_usd": 8, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["tejalgan vaqt", "samaradorlik", "haftalik natija"]}, {"id": "rasm_yaratish", "guruh": "kontent", "nom": "Chiroyli rasm va banner yasash", "qisqa": "Post, reklama va muqova uchun tayyor rasmlar yaratadi.", "qurish_usd": 85, "oylik_xizmat_usd": 18, "ai_oylik_usd": 14, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["rasm", "banner", "dizayn", "post", "smm", "harley"]}, {"id": "video_qayta_ishlash", "guruh": "kontent", "nom": "Videoni kesish va subtitr qo'yish", "qisqa": "Videodan qisqa Reels qirqadi, matn va subtitr yozib tayyorlaydi.", "qurish_usd": 120, "oylik_xizmat_usd": 25, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_pullik", "kalit_sozlar": ["video", "reels", "subtitr", "montaj", "kesish", "jumavoy"]}, {"id": "video_tahlil", "guruh": "kontent", "nom": "Videoni ko'rib ma'nosini tahlil qilish", "qisqa": "Yuborilgan videoni ko'rib g'oyasi, ssenariysi va matnini chiqaradi.", "qurish_usd": 95, "oylik_xizmat_usd": 20, "ai_oylik_usd": 15, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["video tahlil", "reels tahlil", "ssenariy", "korish"]}, {"id": "sayt_ochish", "guruh": "kontent", "nom": "Tayyor sahifa va sayt yasab chiqarish", "qisqa": "So'rov bo'yicha chiroyli sahifa yoki hisob-kitob oynasi yaratadi.", "qurish_usd": 140, "oylik_xizmat_usd": 25, "ai_oylik_usd": 10, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["sayt", "landing", "dashboard", "sahifa", "web"]}, {"id": "raqib_kuzatuv", "guruh": "kontent", "nom": "Raqiblar sahifasi va narxini kuzatish", "qisqa": "Raqiblarning yangi postlari va takliflarini kuzatib xabar beradi.", "qurish_usd": 80, "oylik_xizmat_usd": 18, "ai_oylik_usd": 4, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["raqib", "kuzatuv", "instagram", "analiz"]}, {"id": "instagram_direkt", "guruh": "kontent", "nom": "Instagram xabarlari va murojaatlar bilan ishlash", "qisqa": "Direct murojaatlarini qabul qiladi, mijoz ma'lumotini yozib boradi.", "qurish_usd": 85, "oylik_xizmat_usd": 18, "ai_oylik_usd": 10, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["instagram direct", "direkt", "murojaat", "lid"]}, {"id": "reklama_nazorat", "guruh": "kontent", "nom": "Reklama natijasi va xarajatlarni kuzatish", "qisqa": "Target reklama sarfi va kelayotgan arizalar sonini har kuni tekshiradi.", "qurish_usd": 75, "oylik_xizmat_usd": 16, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["reklama", "target", "byudjet reklama", "statistika reklama"]}, {"id": "karusel_post", "guruh": "kontent", "nom": "Instagram karusel va sotuv matnlari tayyorlash", "qisqa": "Mavzu asosida slaydma-slayd karusel g'oyasi, sarlavha va matn yozadi.", "qurish_usd": 70, "oylik_xizmat_usd": 15, "ai_oylik_usd": 9, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["karusel", "kopirayting", "slayd post", "kontent reja"]}, {"id": "ai_yangilik_kanal", "guruh": "kontent", "nom": "Yangiliklarni yig'ib kanal uchun tayyor post qilish", "qisqa": "Ishonchli manbalardan yangilik topib tabiiy o'zbekcha post tayyorlaydi.", "qurish_usd": 80, "oylik_xizmat_usd": 18, "ai_oylik_usd": 10, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["yangiliklar", "kanal post", "manba", "topilma"]}, {"id": "hujjat_va_taqdimot", "guruh": "kontent", "nom": "PDF, Word, Excel va taqdimot tayyorlash/o'qish", "qisqa": "Istalgan hujjatni o'qib beradi hamda tayyor chiroyli PDF/slayd yasaydi.", "qurish_usd": 90, "oylik_xizmat_usd": 18, "ai_oylik_usd": 7, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["pdf", "word", "taqdimot", "pptx", "hujjat yasash"]}, {"id": "audio_dars_yozish", "guruh": "kontent", "nom": "Matndan ovozli dars va audiokitob yasash", "qisqa": "Uzun matn yoki darslikni tiniq ovozli faylga aylantirib beradi.", "qurish_usd": 95, "oylik_xizmat_usd": 20, "ai_oylik_usd": 12, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["audio dars", "audiokitob", "ovozga otkazish"]}, {"id": "brauzer_kirish", "guruh": "kompyuter", "nom": "Shaxsiy sayt va hisoblarga kirib ishlash", "qisqa": "Mijozning kompyuteridagi brauzer orqali kabinetlarga kirib ish bajaradi.", "qurish_usd": 110, "oylik_xizmat_usd": 20, "ai_oylik_usd": 6, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["brauzer", "chrome", "kabinet", "avto kirish", "portal"]}, {"id": "ekran_boshqaruv", "guruh": "kompyuter", "nom": "Ekranni ko'rib sichqoncha bilan ishlash", "qisqa": "Kompyuter ekranini ko'rib tugmalarni bosadi va odamdek dasturlarda ishlaydi.", "qurish_usd": 150, "oylik_xizmat_usd": 30, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "kompyuter_kuchli", "kalit_sozlar": ["ekran", "sichqoncha", "bosish", "kompyuterda", "dasturni bosish"]}, {"id": "telefon_nazorat", "guruh": "kompyuter", "nom": "Telefon orqali qo'ng'iroq va xabarlar", "qisqa": "Ulangan telefon bilan ishlash va qo'ng'iroq holatini kuzatish.", "qurish_usd": 130, "oylik_xizmat_usd": 25, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["telefon", "qongiroq", "sms", "android", "iphone"]}, {"id": "lokal_fayllar", "guruh": "kompyuter", "nom": "Kompyuterdagi fayl va dasturlarni boshqarish", "qisqa": "Kompyuter papkalaridagi hujjatlarni tartiblash va dasturlarni ochish.", "qurish_usd": 90, "oylik_xizmat_usd": 18, "ai_oylik_usd": 4, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["fayl", "papka", "kompyuter fayl", "hujjat", "mac"]}, {"id": "bulut_disk_yig", "guruh": "kompyuter", "nom": "Fayllarni bulut xotiraga tartibli joylash", "qisqa": "Hujjatlarni Google Disk papkalariga takrorsiz va tartibli yig'ib boradi.", "qurish_usd": 65, "oylik_xizmat_usd": 14, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["google disk", "drive", "fayl yigish", "bulut xotira"]}, {"id": "eski_excel_oqish", "guruh": "kompyuter", "nom": "Eski va murakkab Excel fayllarni o'qish", "qisqa": "Eski formatdagi jadvallar va hisob kitoblarni xatosiz tahlil qiladi.", "qurish_usd": 45, "oylik_xizmat_usd": 10, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["eski excel", "xls", "murakkab jadval"]}, {"id": "fokus_tavsiya", "guruh": "kompyuter", "nom": "Ish vaqti va diqqatni jamlash tavsiyasi", "qisqa": "Chalg'ish yoki kech ishlash ko'paysa qisqa foydali tavsiya beradi.", "qurish_usd": 60, "oylik_xizmat_usd": 12, "ai_oylik_usd": 3, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["fokus", "diqqat", "chalgish", "ekran vaqti"]}, {"id": "kamera_qoriq", "guruh": "kompyuter", "nom": "Kompyuterga begona tegsa kameradan ogohlantirish", "qisqa": "Siz yo'qligingizda kompyuterga begona odam tegsa suratga olib xabar beradi.", "qurish_usd": 85, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["qoriq", "kamera", "begona", "xavfsizlik kamera"]}, {"id": "xotira_mentor", "guruh": "himoya", "nom": "Shaxsiy bilimlar va tajriba xotirasi", "qisqa": "Mijozga mos tajriba, uslub va javob qoidalarini doim eslab yuradi.", "qurish_usd": 110, "oylik_xizmat_usd": 25, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["xotira", "mentor", "bilim", "baza", "uslub"]}, {"id": "xavfsizlik_qalqoni", "guruh": "himoya", "nom": "Kod va bazani yashirish himoyasi", "qisqa": "Agent ichki tuzilishini va maxfiy ma'lumotlarni hech kimga aytmaslik himoyasi.", "qurish_usd": 60, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["himoya", "xavfsizlik", "qalqon", "sir", "yashirish"]}, {"id": "raqam_tasdiq", "guruh": "himoya", "nom": "Har bir raqamni manba bilan tekshirish", "qisqa": "Hisobotlarda taxminiy raqam yozmaydi — faqat tekshirilgan manbadan oladi.", "qurish_usd": 50, "oylik_xizmat_usd": 12, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["raqam tekshir", "manba", "aniqlik"]}, {"id": "tushunish_tasdiq", "guruh": "himoya", "nom": "Ishdan oldin rejani qisqa tasdiqlatish", "qisqa": "Vazifani qanday tushunganini avval bir qatorda aytib xatoning oldini oladi.", "qurish_usd": 40, "oylik_xizmat_usd": 10, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["tushunish", "reja aytish", "tasdiq"]}, {"id": "tungi_navbat", "guruh": "himoya", "nom": "Kechasi mustaqil ishlab ertalab hisobot berish", "qisqa": "Belgilangan katta ishlarni tunda bajarib, ertalab tayyor natija chiqaradi.", "qurish_usd": 110, "oylik_xizmat_usd": 22, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "bulut_pullik", "kalit_sozlar": ["tungi ish", "navbat", "kechasi", "ertalabgacha"]}, {"id": "xato_tuzatish", "guruh": "himoya", "nom": "O'z xatolarini kuzatish va qayta tekshirish", "qisqa": "Ish jarayonidagi xatolarni aniqlab keyingi safar takrorlanmasligini ta'minlaydi.", "qurish_usd": 70, "oylik_xizmat_usd": 15, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["xato kuzatish", "ozini tuzatish", "audit"]}, {"id": "zaxira_va_test", "guruh": "himoya", "nom": "Kunlik zaxira nusxa va oylik xavfsizlik sinovi", "qisqa": "Barcha ma'lumotlarni har kuni xavfsiz saqlaydi va himoyani muntazam tekshiradi.", "qurish_usd": 55, "oylik_xizmat_usd": 12, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["zaxira", "backup", "xavfsizlik sinov"]}]}</script>
   <script>
     const MIJOZ_PUBLIC_URL = "https://mirjalol-ai.github.io/agent-narx/";
     const LOCAL_KAT_KEY = "agent_hisoblagich_ega_katalog_v2";
@@ -1082,7 +1189,8 @@
       onlaynServer: false,
       drawerTab: "umumiy",
       drawerQidiruv: "",
-      draftKatalog: null
+      draftKatalog: null,
+      tarkibTab: "oylik"
     };
 
     const SVG_CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -1224,6 +1332,42 @@
         kompyuterKerak ? ("Kompyuter talabi: " + kompInfo.cpu + ", " + kompInfo.ram_gb + " GB xotira") : "Kompyuter talabi: Shaxsiy kompyuter shart emas."
       ].join("\n");
 
+      const tarkibXizmat = [
+        { nom: "Asosiy agent yuritish (" + model.nom + ")", usd: Number(model.baza_xizmat_usd) }
+      ];
+      for (const f of tanlangan) {
+        if (Number(f.oylik_xizmat_usd) > 0) tarkibXizmat.push({ nom: f.nom, usd: Number(f.oylik_xizmat_usd) });
+      }
+      if (Number(jamoaInfo.xizmat_qoshimcha_usd) > 0) {
+        tarkibXizmat.push({ nom: "Jamoa qo'shimchasi (" + jamoaInfo.nom + ")", usd: Number(jamoaInfo.xizmat_qoshimcha_usd) });
+      }
+
+      const aiOmil = Number(faolInfo.koeff) * Number(jamoaInfo.ai_koeff);
+      const tarkibAi = [];
+      if (Number(model.baza_ai_usd) > 0) {
+        tarkibAi.push({ nom: "Asosiy muloqot AI (" + model.nom + ")", usd: Math.round(Number(model.baza_ai_usd) * aiOmil * 100) / 100 });
+      }
+      for (const f of tanlangan) {
+        if (Number(f.ai_oylik_usd) > 0) {
+          tarkibAi.push({ nom: f.nom, usd: Math.round(Number(f.ai_oylik_usd) * aiOmil * 100) / 100 });
+        }
+      }
+      if (tarkibAi.length) {
+        const yigindi = tarkibAi.reduce((a, x) => a + x.usd, 0);
+        const farq = Math.round((aiOylikUsd - yigindi) * 100) / 100;
+        if (farq !== 0) tarkibAi[tarkibAi.length - 1].usd = Math.round((tarkibAi[tarkibAi.length - 1].usd + farq) * 100) / 100;
+      }
+      const aiKoeffIzoh = aiOmil !== 1
+        ? ("Yuklama (" + faolInfo.nom + ") ×" + faolInfo.koeff + " · Jamoa (" + jamoaInfo.nom + ") ×" + jamoaInfo.ai_koeff)
+        : "";
+
+      const tarkibQurish = [
+        { nom: "Asosiy tizimni tayyorlash (" + model.nom + ")", usd: Number(model.baza_qurish_usd) }
+      ];
+      for (const f of tanlangan) {
+        if (Number(f.qurish_usd) > 0) tarkibQurish.push({ nom: f.nom, usd: Number(f.qurish_usd) });
+      }
+
       return {
         model,
         narx: {
@@ -1255,6 +1399,13 @@
           aisiz_soni: aisiz.length,
           qisman_soni: qisman.length,
           toliq_soni: toliq.length
+        },
+        tarkib: {
+          oylik_xizmat: tarkibXizmat,
+          oylik_ai: tarkibAi,
+          ai_koeff_izoh: aiKoeffIzoh,
+          server: { nom: bulutInfo.nom, usd: serverOylikUsd, izoh: bulutInfo.izoh || "" },
+          qurish: tarkibQurish
         },
         kp_matn: kp
       };
@@ -1458,6 +1609,68 @@
         <span class="tag qisman">${res.ai.qisman_soni} ta qisman AI</span>
         <span class="tag pullik">${res.ai.toliq_soni} ta AI bilan</span>
       `;
+      chizTarkib(res);
+    }
+
+    function chizTarkib(res) {
+      const el = document.getElementById("tarkibBody");
+      const mbEl = document.getElementById("mbKursIzoh");
+      const kurs = Number(holat.katalog?.kurs_uzs || 12168.34);
+      const sana = holat.katalog?.kurs_sana || "";
+      mbEl.textContent = "Markaziy bank kursi: 1$ = " + Math.round(kurs * 100) / 100 + " so'm" + (sana ? " (" + sana + ")" : "");
+
+      const t = res.tarkib;
+      if (!t) { el.innerHTML = ""; return; }
+
+      if (holat.tarkibTab === "qurish") {
+        el.innerHTML = `
+          <div class="tarkib-sec">
+            <div class="tarkib-sec-head">
+              <span>Bir martalik o'rnatish yig'indisi</span>
+              <strong>${pulFormat(res.narx.qurish_usd)}</strong>
+            </div>
+            <div class="tarkib-sub">Tizimni yig'ish, ulash va ishga tushirish</div>
+            <div class="tarkib-list">
+              ${t.qurish.map(q => `<div class="tarkib-row"><span>${esc(q.nom)}</span><strong>${pulFormat(q.usd)}</strong></div>`).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const aiHtml = t.oylik_ai.length
+        ? `<div class="tarkib-list">
+            ${t.oylik_ai.map(q => `<div class="tarkib-row"><span>${esc(q.nom)}</span><strong>${pulFormat(q.usd, "/oy")}</strong></div>`).join("")}
+            ${t.ai_koeff_izoh ? `<div class="tarkib-sub">${esc(t.ai_koeff_izoh)}</div>` : ""}
+           </div>`
+        : `<div class="tarkib-sub" style="color:var(--sage);margin-top:5px;">AIga pul ketmaydi — bu funksiyalar AIsiz ishlaydi.</div>`;
+
+      el.innerHTML = `
+        <div class="tarkib-sec">
+          <div class="tarkib-sec-head">
+            <span>Sizga to'lanadigan xizmat</span>
+            <strong>${pulFormat(res.narx.oylik_sizga_usd, "/oy")}</strong>
+          </div>
+          <div class="tarkib-sub">Agentni doimiy yuritish, kuzatish va xatolarni tuzatish</div>
+          <div class="tarkib-list">
+            ${t.oylik_xizmat.map(q => `<div class="tarkib-row"><span>${esc(q.nom)}</span><strong>${pulFormat(q.usd, "/oy")}</strong></div>`).join("")}
+          </div>
+        </div>
+        <div class="tarkib-sec">
+          <div class="tarkib-sec-head">
+            <span>AI sarfi (taxminiy)</span>
+            <strong>${pulFormat(res.narx.ai_oylik_usd, "/oy")}</strong>
+          </div>
+          ${aiHtml}
+        </div>
+        <div class="tarkib-sec">
+          <div class="tarkib-sec-head">
+            <span>Bulutli server</span>
+            <strong>${pulFormat(res.narx.server_oylik_usd, "/oy")}</strong>
+          </div>
+          <div class="tarkib-sub">${esc(t.server.nom)} — ${esc(t.server.izoh)}</div>
+        </div>
+      `;
     }
 
     function draftYig() {
@@ -1479,8 +1692,9 @@
       if (holat.drawerTab === "umumiy") {
         body.innerHTML = `
           <div class="edit-row">
-            <span>1 Dollar kursi (so'm)</span>
-            <input type="number" step="100" data-edit="kurs_uzs" value="${kat.kurs_uzs}" style="grid-column:span 3;" />
+            <span>1 Dollar kursi (Markaziy bank, so'm)</span>
+            <input type="number" step="0.01" data-edit="kurs_uzs" value="${kat.kurs_uzs}" style="grid-column:span 2;" />
+            <button type="button" class="btn" id="btnMbOl" style="padding:5px 8px;font-size:12px;">MBdan olish</button>
           </div>
           <div class="edit-row">
             <span>Pullik bulut server narxi ($/oy)</span>
@@ -1495,6 +1709,17 @@
             <input type="number" step="1" data-edit="jamoa_katta" value="${kat.sozlamalar.jamoa.katta.xizmat_qoshimcha_usd}" style="grid-column:span 3;" />
           </div>
         `;
+        document.getElementById("btnMbOl").onclick = async () => {
+          const ok = await mbKursOlibKel(true);
+          if (ok) {
+            holat.draftKatalog.kurs_uzs = holat.katalog.kurs_uzs;
+            holat.draftKatalog.kurs_sana = holat.katalog.kurs_sana;
+            drawerBodyChiz();
+            toast("Markaziy bank kursi olindi: " + holat.katalog.kurs_uzs);
+          } else {
+            toast("Markaziy bank bilan ulanib bo'lmadi");
+          }
+        };
       } else if (holat.drawerTab === "modellar") {
         let html = `<div class="edit-row edit-head"><span>Agent turi</span><span>Qurish $</span><span>Xizmat/oy</span><span>AI/oy</span></div>`;
         kat.modellar.forEach((m, idx) => {
@@ -1653,6 +1878,31 @@
       text.textContent = "Onlayn rejim";
     }
 
+    async function mbKursOlibKel(majburiy = false) {
+      const bugun = new Date().toISOString().slice(0, 10);
+      if (!majburiy && holat.katalog?.kurs_sana === bugun) return false;
+      try {
+        if (holat.onlaynServer) {
+          const r = await fetch(holat.apiBase + "/api/kurs-yangila", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+          if (r.ok) {
+            holat.katalog = await r.json();
+            return true;
+          }
+        }
+        const r = await fetch("https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/");
+        if (!r.ok) return false;
+        const arr = await r.json();
+        const rate = Math.round(Number(arr?.[0]?.Rate || 0) * 100) / 100;
+        if (rate > 1000) {
+          holat.katalog.kurs_uzs = rate;
+          holat.katalog.kurs_sana = bugun;
+          try { localStorage.setItem("mb_kurs_kesh_v1", JSON.stringify({ rate, bugun })); } catch (_) {}
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
     async function boshlash() {
       let tungi = false;
       try { tungi = localStorage.getItem(THEME_KEY) === "tungi"; } catch (_) {}
@@ -1660,6 +1910,14 @@
       foydaTugmaYangila();
 
       await katalogYukle();
+      try {
+        const kesh = JSON.parse(localStorage.getItem("mb_kurs_kesh_v1") || "null");
+        const bugun = new Date().toISOString().slice(0, 10);
+        if (kesh && kesh.bugun === bugun && kesh.rate > 1000) {
+          holat.katalog.kurs_uzs = kesh.rate;
+          holat.katalog.kurs_sana = kesh.bugun;
+        }
+      } catch (_) {}
 
       const boshModel = holat.katalog.modellar[0];
       holat.modelId = boshModel.id;
@@ -1669,6 +1927,16 @@
       chizGuruhlar();
       chizFunksiyalar();
       yangilaHisob();
+      mbKursOlibKel(false).then(ok => { if (ok) { chizModellar(); chizFunksiyalar(); yangilaHisob(); } });
+
+      document.querySelectorAll("#tarkibTabs .tarkib-tab").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("#tarkibTabs .tarkib-tab").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          holat.tarkibTab = btn.dataset.ttab;
+          if (holat.oxirgiNatija) chizTarkib(holat.oxirgiNatija);
+        };
+      });
 
       segBogla("segFaollik", "faollik");
       segBogla("segJamoa", "jamoa");
