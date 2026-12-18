@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Agent Narx va Server Hisoblagichi — Boshqaruv</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F5F8;
+      --surface: #FAFBFC;
+      --surface-2: #ECEFF4;
+      --surface-hover: #F5F7FA;
+      --text: #18202C;
+      --muted: #5B6678;
+      --subtle: #7B879B;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-strong: rgba(15, 23, 42, 0.14);
+      --accent: #3B5CCC;
+      --accent-hover: #2E4BB8;
+      --accent-soft: #EEF2FF;
+      --sage: #157F5C;
+      --sage-soft: #EBF7F2;
+      --sky: #2563EB;
+      --sky-soft: #EFF5FF;
+      --ochre: #B4690E;
+      --ochre-soft: #FEF6E7;
+      --coral: #C43B3B;
+      --coral-soft: #FDF0F0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.045);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    body.tungi {
+      --bg: #11141B;
+      --surface: #181C26;
+      --surface-2: #212736;
+      --surface-hover: #1E2432;
+      --text: #E6EAF2;
+      --muted: #9AA5BA;
+      --subtle: #6E7A91;
+      --line: rgba(226, 232, 240, 0.09);
+      --line-strong: rgba(226, 232, 240, 0.17);
+      --accent: #6E8BFF;
+      --accent-hover: #839DFF;
+      --accent-soft: rgba(110, 139, 255, 0.14);
+      --sage: #4ADE9F;
+      --sage-soft: rgba(21, 127, 92, 0.18);
+      --sky: #7DB3FF;
+      --sky-soft: rgba(37, 99, 235, 0.18);
+      --ochre: #FBBF49;
+      --ochre-soft: rgba(180, 105, 14, 0.18);
+      --coral: #F87171;
+      --coral-soft: rgba(196, 59, 59, 0.18);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .heading {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .icon { width: 17px; height: 17px; flex-shrink: 0; }
+    .icon-sm { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 24px 20px 88px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .subtitle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .topbar p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .sync-badge.live { background: var(--sage-soft); color: var(--sage); }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn.icon-only { padding: 8px 10px; }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
+    .btn.soft-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .seg-pill {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .seg-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-pill button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(340px, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .step-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Model Grid */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .model-grid { grid-template-columns: 1fr; } }
+
+    .model-card {
+      position: relative;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 15px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+    .model-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+    .model-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(59, 92, 204, 0.10);
+    }
+
+    .model-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .model-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .model-card.selected .model-ico {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .model-price-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-2);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .model-card.selected .model-price-pill {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .model-title { font-weight: 600; font-size: 15px; }
+    .model-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .model-foot {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Search & Filters */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--accent); background: var(--surface); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { color: var(--text); border-color: var(--line-strong); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .count-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Feature Grid */
+    .group-block { margin-bottom: 18px; }
+    .group-block:last-child { margin-bottom: 0; }
+    .group-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (max-width: 720px) { .fn-grid { grid-template-columns: 1fr; } }
+
+    .fn-card {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 11px;
+      align-items: start;
+      padding: 12px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+    .fn-card:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .fn-card.checked {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .fn-check-input { position: absolute; opacity: 0; pointer-events: none; }
+    .fn-check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      margin-top: 1px;
+      transition: all 0.14s ease;
+    }
+    .fn-card.checked .fn-check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .fn-check-box svg { opacity: 0; transform: scale(0.7); transition: all 0.14s ease; }
+    .fn-card.checked .fn-check-box svg { opacity: 1; transform: scale(1); }
+
+    .fn-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .fn-name { font-weight: 600; font-size: 13.5px; line-height: 1.35; }
+    .fn-cost {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .fn-cost small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
+    .fn-short { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .fn-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tag.aisiz { background: var(--sage-soft); color: var(--sage); }
+    .tag.qisman { background: var(--sky-soft); color: var(--sky); }
+    .tag.komp { background: var(--ochre-soft); color: var(--ochre); }
+    .tag.pullik { background: var(--surface-2); color: var(--muted); }
+
+    /* Step 3 Segmented Controls */
+    .param-group { margin-bottom: 16px; }
+    .param-group:last-child { margin-bottom: 0; }
+    .param-label { font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; }
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .seg-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Sticky Summary Panel */
+    .sticky { position: sticky; top: 20px; }
+
+    .alert {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--coral-soft);
+      border: 1px solid rgba(196, 59, 59, 0.35);
+      color: var(--coral);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .price-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .hero-box.accent {
+      background: var(--accent-soft);
+      border-color: rgba(59, 92, 204, 0.25);
+    }
+    .hero-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .hero-val {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 3px;
+      letter-spacing: -0.025em;
+    }
+    .hero-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Visual Split Bar */
+    .split-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      margin: 4px 0 12px;
+    }
+    .split-seg { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .seg-xizmat { background: var(--accent); }
+    .seg-ai { background: var(--sage); }
+    .seg-server { background: var(--ochre); }
+
+    .rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .row-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .row strong { font-weight: 600; }
+
+    .profit-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--ochre-soft);
+      border: 1px solid rgba(180, 105, 14, 0.28);
+    }
+    .profit-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ochre);
+      margin-bottom: 8px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Hardware & AI cards */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .status-pill.ok { background: var(--sage-soft); color: var(--sage); }
+    .status-pill.paid { background: var(--sky-soft); color: var(--sky); }
+    .status-pill.pc { background: var(--ochre-soft); color: var(--ochre); }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .spec-cell {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+    }
+    .spec-cell small {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .reason-list {
+      margin: 10px 0 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .reason-list li + li { margin-top: 4px; }
+
+    /* Mobile Bottom Floating Summary Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 40;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (max-width: 1020px) { .mobile-bar { display: flex; } }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 70;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+    .backdrop.open { display: flex; }
+    .drawer {
+      width: min(650px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .drawer-head h3 { margin: 0; font-size: 18px; }
+    .drawer-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .drawer-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .drawer-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+    }
+    .edit-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) repeat(3, 82px);
+      gap: 8px;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .edit-row input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      text-align: right;
+    }
+    .edit-head { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="4" />
+            <path d="M8 9h8M8 13h3M13 13h3M8 17h3M13 17h3" />
+          </svg>
+        </div>
+        <div>
+          <h1>Agent Narx va Server Hisoblagichi</h1>
+          <div class="subtitle-row">
+            <p>Mijoz bilan suhbatda agent narxi, AI sarfi va kompyuter talabini tez chiqaring</p>
+            <span class="sync-badge" id="syncBadge"><span class="sync-dot"></span><span id="syncText">Yuklanmoqda</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg-pill" id="valyutaSwitch">
+          <button type="button" class="active" data-cur="USD">$ Dollar</button>
+          <button type="button" data-cur="UZS">So'm</button>
+        </div>
+        <button class="btn soft-active" id="btnFoyda" type="button"></button>
+        <button class="btn" id="btnMijozLink" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Mijoz havolasini nusxalash</span>
+        </button>
+        <button class="btn icon-only" id="btnTungi" type="button" aria-label="Tungi yoki kunduzgi ko'rinish"></button>
+        <button class="btn primary" id="btnNarxlar" type="button">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Standart narxlar</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main>
+        <section class="panel">
+          <div class="step-top">
+            <div>
+              <span class="step-label">1-qadam · Agent turi</span>
+              <h2>Qaysi agent turini tanlaymiz?</h2>
+              <p class="step-sub">Tayyor andozadan boshlang yoki "Noldan maxsus agent" orqali o'zingiz yig'ing.</p>
+            </div>
+          </div>
+          <div class="model-grid" id="modelGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="step-top">
+            <div>
+              <span class="step-label">2-qadam · Funksiyalar</span>
+              <h2>Mijozga qaysi ishlar kerak?</h2>
+              <p class="step-sub">Har bir belgi umumiy narx va server talabini jonli yangilaydi.</p>
+            </div>
+            <span class="count-pill tabular" id="tanlanganSoni">0 ta</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-top">
+              <div class="search-wrap">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="search-input" id="fnQidiruv" type="search" placeholder="Ish nomini qidiring... masalan: ovoz, jadval, kassa, video" />
+              </div>
+              <button class="btn" id="btnAndoza" type="button">Andozaga qaytarish</button>
+              <button class="btn" id="btnTozala" type="button">Tozalash</button>
+            </div>
+            <div class="chips" id="guruhChips"></div>
+          </div>
+
+          <div id="funksiyalarRoixati"></div>
+        </section>
+
+        <section class="panel">
+          <div class="step-top">
+            <div>
+              <span class="step-label">3-qadam · Yuklama va sharoit</span>
+              <h2>Kunlik faollik va kompyuter sharoiti</h2>
+              <p class="step-sub">Hajm va jamoaga qarab AI xarajati hamda bulutli server kuchi hisoblanadi.</p>
+            </div>
+          </div>
+
+          <div class="param-group">
+            <label class="param-label">Kuniga taxminan nechta so'rov bo'ladi?</label>
+            <div class="seg-row" id="segFaollik">
+              <button class="seg-btn" data-val="kam" type="button">Kam (30 gacha)</button>
+              <button class="seg-btn active" data-val="ortacha" type="button">O'rtacha (100 gacha)</button>
+              <button class="seg-btn" data-val="kop" type="button">Ko'p (300+)</button>
+            </div>
+          </div>
+
+          <div class="param-group">
+            <label class="param-label">Agentdan nechta odam foydalanadi?</label>
+            <div class="seg-row" id="segJamoa">
+              <button class="seg-btn active" data-val="yakka" type="button">1 kishi (shaxsiy)</button>
+              <button class="seg-btn" data-val="kichik" type="button">2–5 kishi</button>
+              <button class="seg-btn" data-val="katta" type="button">6+ kishi</button>
+            </div>
+          </div>
+
+          <div class="param-group">
+            <label class="param-label">Mijozda doim yoniq turadigan kompyuter bormi?</label>
+            <div class="seg-row two" id="segKomp">
+              <button class="seg-btn active" data-val="ha" type="button">Ha, bor</button>
+              <button class="seg-btn" data-val="yoq" type="button">Yo'q, faqat bulutda kerak</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="sticky" id="smetaPanel">
+        <div class="panel">
+          <div id="ogohlantirishBox"></div>
+          <span class="step-label">Smeta · Narxlar</span>
+
+          <div class="price-hero tabular">
+            <div class="hero-box">
+              <div class="hero-label">O'rnatish (bir marta)</div>
+              <div class="hero-val" id="qurishNarx">$0</div>
+              <div class="hero-sub">Tayyorlash va sozlash</div>
+            </div>
+            <div class="hero-box accent">
+              <div class="hero-label">Mijoz oylik jami</div>
+              <div class="hero-val" id="oylikJami">$0</div>
+              <div class="hero-sub">Xizmat + AI + bulut</div>
+            </div>
+          </div>
+
+          <div class="split-bar" aria-hidden="true">
+            <div class="split-seg seg-xizmat" id="barXizmat" style="width:65%"></div>
+            <div class="split-seg seg-ai" id="barAi" style="width:25%"></div>
+            <div class="split-seg seg-server" id="barServer" style="width:10%"></div>
+          </div>
+
+          <div class="rows tabular">
+            <div class="row">
+              <span class="row-key"><span class="dot seg-xizmat"></span>Sizga to'lanadigan xizmat</span>
+              <strong id="oylikSizga">$0/oy</strong>
+            </div>
+            <div class="row">
+              <span class="row-key"><span class="dot seg-ai"></span>AI xizmatlariga sarf</span>
+              <strong id="oylikAi">$0/oy</strong>
+            </div>
+            <div class="row">
+              <span class="row-key"><span class="dot seg-server"></span>Bulutli server to'lovi</span>
+              <strong id="oylikServer">$0/oy</strong>
+            </div>
+          </div>
+
+          <div class="profit-box tabular" id="ichkiFoydaBox">
+            <div class="profit-head">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Ichki foyda (faqat siz ko'rasiz)</span>
+            </div>
+            <div class="rows">
+              <div class="row"><span style="color:var(--muted)">Texnik zaxira</span><strong id="ichkiZaxira">$0/oy</strong></div>
+              <div class="row"><span style="color:var(--muted)">Sof oylik foyda</span><strong id="ichkiSofOylik">$0/oy</strong></div>
+              <div class="row"><span style="color:var(--muted)">1-oy jami sof foyda</span><strong id="ichkiBirinchiOy">$0</strong></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="btnKpNusxa" type="button">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Mijozga taklifni nusxalash</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="step-label">Kompyuter va Server</span>
+          <div id="serverHolatBadge"></div>
+          <div id="kompSpecs"></div>
+          <ul class="reason-list" id="sabablarList"></ul>
+        </div>
+
+        <div class="panel">
+          <span class="step-label">AI ulanishi</span>
+          <h3 style="margin:2px 0 6px; font-size:16px;" id="aiHolatNom">—</h3>
+          <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);" id="aiIzoh">—</p>
+          <div class="split-bar" aria-hidden="true" style="margin-bottom:10px;">
+            <div class="split-seg" id="aiBarAisiz" style="background:var(--sage); width:33%"></div>
+            <div class="split-seg" id="aiBarQisman" style="background:var(--sky); width:33%"></div>
+            <div class="split-seg" id="aiBarToliq" style="background:var(--accent); width:34%"></div>
+          </div>
+          <div class="fn-tags" id="aiCounts"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobil suzuvchi panel -->
+  <div class="mobile-bar tabular" id="mobileBar">
+    <div>
+      <div style="font-size:11px;color:var(--muted);">O'rnatish · Oylik</div>
+      <strong style="font-size:14.5px;" id="mobileSummary">$0 · $0/oy</strong>
+    </div>
+    <button class="btn primary" type="button" onclick="document.getElementById('smetaPanel').scrollIntoView()">Smetani ko'rish</button>
+  </div>
+
+  <!-- Narxlar muharriri tortmasi -->
+  <div class="backdrop" id="narxDrawerBackdrop">
+    <div class="drawer" role="dialog" aria-modal="true" aria-label="Standart narxlarni sozlash">
+      <div class="drawer-head">
+        <div>
+          <h3>Standart narxlarni sozlash ($)</h3>
+          <p style="margin:2px 0 0; font-size:12px; color:var(--muted);" id="drawerHint">Saqlanganda barcha hisob va mijoz havolasi avtomatik yangilanadi.</p>
+        </div>
+        <button class="btn icon-only" id="btnDrawerYop" type="button" aria-label="Yopish">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="drawer-tabs" id="drawerTabs">
+        <button type="button" class="drawer-tab active" data-tab="umumiy">Umumiy</button>
+        <button type="button" class="drawer-tab" data-tab="modellar">Agent turlari</button>
+        <button type="button" class="drawer-tab" data-tab="funksiyalar">Funksiyalar</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnDrawerBekor" type="button">Bekor qilish</button>
+          <button class="btn" id="btnJsonYukla" type="button" title="Katalog nusxasini yuklab olish">JSON yuklash</button>
+        </div>
+        <button class="btn primary" id="btnDrawerSaqla" type="button">Narxlarni saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script id="katalog-zaxira" type="application/json">{"versiya": 1, "valyuta": "USD", "kurs_uzs": 12900, "sozlamalar": {"bepul_server": {"nom": "Bepul bulutli server (Oracle, 0$)", "oylik_usd": 0, "cpu": "4 yadro", "ram_gb": 24, "ssd_gb": 100, "izoh": "Doim yoniq turadigan alohida bulut serveri — boshlang'ich va o'rtacha ishlar uchun 0$."}, "pullik_server": {"nom": "Pullik kuchli bulutli server", "oylik_usd": 10, "cpu": "4 yadro", "ram_gb": 8, "ssd_gb": 80, "izoh": "Video qayta ishlash yoki ko'p foydalanuvchi yuklamasi uchun barqaror pullik bulut."}, "ulagich_kompyuter": {"nom": "Oddiy kompyuter + kichik ulagich", "cpu": "4 yadro (Apple M1 yoki Intel Core i5)", "ram_gb": 8, "ssd_gb": 30, "gpu": "Shart emas", "internet": "Kamida 20 Mbit/s, ish vaqtida yoniq bo'lishi kerak", "izoh": "Shaxsiy saytlar, brauzer oynalari yoki kompyuterdagi fayllar bilan ishlash uchun."}, "kuchli_kompyuter": {"nom": "Kuchli ishchi kompyuter kerak", "cpu": "8 yadro (Apple M2 yoki Intel Core i7)", "ram_gb": 16, "ssd_gb": 100, "gpu": "Ma'qul (video va ekran tahlili uchun)", "internet": "Kamida 50 Mbit/s barqaror internet", "izoh": "Ekranni ko'rib sichqoncha bilan ishlash va og'ir mahalliy amallar uchun."}, "faollik": {"kam": {"nom": "Kam (kuniga 30 tagacha ish)", "koeff": 0.6}, "ortacha": {"nom": "O'rtacha (kuniga 100 tagacha ish)", "koeff": 1.0}, "kop": {"nom": "Ko'p (kuniga 300+ ish)", "koeff": 1.8}}, "jamoa": {"yakka": {"nom": "1 kishi (faqat o'zi)", "xizmat_qoshimcha_usd": 0, "ai_koeff": 1.0}, "kichik": {"nom": "2-5 kishi (kichik jamoa)", "xizmat_qoshimcha_usd": 35, "ai_koeff": 1.25}, "katta": {"nom": "6+ kishi (katta jamoa)", "xizmat_qoshimcha_usd": 80, "ai_koeff": 1.6}}}, "modellar": [{"id": "watson", "nom": "Shaxsiy yordamchi (Watson)", "qisqa": "Telegramda gaplashadi, ovozni tushunadi, kunlik hisobot va uchrashuvlarni yuritadi.", "kim_uchun": "Rahbarlar va shaxsiy nazorat uchun", "baza_qurish_usd": 250, "baza_xizmat_usd": 60, "baza_ai_usd": 15, "boshlangich_funksiyalar": ["telegram_chat", "ovoz_matn", "ovoz_javob", "brifing_reja", "xotira_mentor", "xavfsizlik_qalqoni"]}, {"id": "smm", "nom": "SMM va kontent agenti (Harley)", "qisqa": "Instagram va Telegram uchun matn, rasm va kontent reja tayyorlaydi, raqiblarni kuzatadi.", "kim_uchun": "Marketing va savdo sahifalari uchun", "baza_qurish_usd": 300, "baza_xizmat_usd": 70, "baza_ai_usd": 18, "boshlangich_funksiyalar": ["telegram_chat", "rasm_yaratish", "raqib_kuzatuv", "jadval_crm", "xavfsizlik_qalqoni"]}, {"id": "video", "nom": "Video va Reels agenti (Jumavoy)", "qisqa": "Videoni yuklaydi, tahlil qiladi, kesadi, subtitr qo'yadi va nashrga tayyorlaydi.", "kim_uchun": "Instagram, YouTube va TikTok jamoalari uchun", "baza_qurish_usd": 380, "baza_xizmat_usd": 85, "baza_ai_usd": 22, "boshlangich_funksiyalar": ["telegram_chat", "video_qayta_ishlash", "video_tahlil", "rasm_yaratish", "xavfsizlik_qalqoni"]}, {"id": "maxsus", "nom": "Noldan maxsus agent", "qisqa": "Faqat siz belgilagan ishlarni bajaradigan, noldan yig'iladigan moslashuvchan agent.", "kim_uchun": "Aniq bitta vazifa yoki maxsus biznes jarayon uchun", "baza_qurish_usd": 150, "baza_xizmat_usd": 40, "baza_ai_usd": 0, "boshlangich_funksiyalar": ["jadval_crm"]}], "guruhlar": [{"id": "muloqot", "nom": "Muloqot va Ovoz", "izoh": "Telegramda yozishish, ovoz tushunish va uchrashuv yozish"}, {"id": "biznes", "nom": "Biznes, Savdo va Nazorat", "izoh": "Jadvallar, kassa, hisobotlar va xodimlar nazorati"}, {"id": "kontent", "nom": "Kontent, Rasm va Video", "izoh": "Rasm yasash, video kesish, sayt va raqib tahlili"}, {"id": "kompyuter", "nom": "Kompyuter va Brauzer ishlari", "izoh": "Mijozning kompyuteridagi dastur va oynalarda ishlash"}, {"id": "himoya", "nom": "Xotira va Himoya", "izoh": "Bilimlar xotirasi va agent kodini yashirish himoyasi"}], "funksiyalar": [{"id": "telegram_chat", "guruh": "muloqot", "nom": "Telegramda savol-javob va boshqaruv", "qisqa": "Bot orqali yozishma, buyruq berish va tayyor javob olish.", "qurish_usd": 40, "oylik_xizmat_usd": 10, "ai_oylik_usd": 6, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["telegram", "bot", "chat", "yozishma", "savol-javob"]}, {"id": "ovoz_matn", "guruh": "muloqot", "nom": "Ovozli xabarni matnga aylantirish", "qisqa": "Yuborilgan ovozli xabarlarni o'qib tushunadi va yozib oladi.", "qurish_usd": 35, "oylik_xizmat_usd": 8, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["ovoz", "golos", "audio", "tushunish", "ovozli"]}, {"id": "ovoz_javob", "guruh": "muloqot", "nom": "Ovozli javob qaytarish", "qisqa": "Agent o'zi chiroyli ovozda gapirib javob qaytaradi.", "qurish_usd": 45, "oylik_xizmat_usd": 10, "ai_oylik_usd": 7, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["ovozda javob", "gapirib", "ovozli javob"]}, {"id": "quloq_yigilish", "guruh": "muloqot", "nom": "Yig'ilish va qo'ng'iroqlarni yozib xulosa qilish", "qisqa": "Onlayn uchrashuvni eshitib boradi va asosiy qarorlarni chiqaradi.", "qurish_usd": 110, "oylik_xizmat_usd": 20, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["yigilish", "uchrashuv", "meet", "zoom", "quloq", "eshitish"]}, {"id": "mijoz_suhbat", "guruh": "muloqot", "nom": "Mijozlarga 24/7 avtomatik javob berish", "qisqa": "Kelgan savollarga kechayu kunduz muloyim va aniq javob qaytaradi.", "qurish_usd": 90, "oylik_xizmat_usd": 20, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["mijoz", "24/7", "konsultant", "avtojavob", "sotuv"]}, {"id": "jadval_crm", "guruh": "biznes", "nom": "Google Jadval va mijozlar bazasiga yozish", "qisqa": "Buyurtmalar va mijoz ma'lumotlarini avtomatik jadvalga tushiradi.", "qurish_usd": 60, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["jadval", "sheets", "excel", "crm", "baza", "royxat"]}, {"id": "hisobot_eslatma", "guruh": "biznes", "nom": "Kunlik tayyor hisobot va eslatma", "qisqa": "Har kuni belgilangan soatda raqamlarni jamlab hisobot yuboradi.", "qurish_usd": 45, "oylik_xizmat_usd": 10, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["hisobot", "eslatma", "kunlik", "statistika", "sana"]}, {"id": "kassa_ombor", "guruh": "biznes", "nom": "Kassa va ombor dasturi bilan ishlash", "qisqa": "Savdo, mahsulot qoldig'i va kassa raqamlarini tekshirib beradi.", "qurish_usd": 120, "oylik_xizmat_usd": 25, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["kassa", "ombor", "savdo", "qoldiq", "mahsulot"]}, {"id": "tolov_qabul", "guruh": "biznes", "nom": "To'lovlarni kuzatish va chek tasdiqlash", "qisqa": "Tushgan to'lovlar va cheklarni tekshirib jadvalda belgilaydi.", "qurish_usd": 80, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["tolov", "chek", "kirim", "pul", "payme", "click"]}, {"id": "brifing_reja", "guruh": "biznes", "nom": "Ertalabki shaxsiy reja va nazorat", "qisqa": "Kun boshida muhim ishlarni eslatadi va kechqurun yakun so'raydi.", "qurish_usd": 70, "oylik_xizmat_usd": 15, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["brifing", "reja", "ertalab", "vazifa", "kunlik reja"]}, {"id": "xodim_nazorat", "guruh": "biznes", "nom": "Boshqa agentlar va xodimlarni kuzatish", "qisqa": "Jamoa va boshqa botlarning ish holatini bitta joydan kuzatib boradi.", "qurish_usd": 95, "oylik_xizmat_usd": 20, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["xodim", "nazorat", "jamoa", "kuzatish", "boshqaruv"]}, {"id": "rasm_yaratish", "guruh": "kontent", "nom": "Chiroyli rasm va banner yasash", "qisqa": "Post, reklama va muqova uchun tayyor rasmlar yaratadi.", "qurish_usd": 85, "oylik_xizmat_usd": 18, "ai_oylik_usd": 14, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["rasm", "banner", "dizayn", "post", "smm", "harley"]}, {"id": "video_qayta_ishlash", "guruh": "kontent", "nom": "Videoni kesish va subtitr qo'yish", "qisqa": "Videodan qisqa Reels qirqadi, matn va subtitr yozib tayyorlaydi.", "qurish_usd": 120, "oylik_xizmat_usd": 25, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "bulut_pullik", "kalit_sozlar": ["video", "reels", "subtitr", "montaj", "kesish", "jumavoy"]}, {"id": "video_tahlil", "guruh": "kontent", "nom": "Videoni ko'rib ma'nosini tahlil qilish", "qisqa": "Yuborilgan videoni ko'rib g'oyasi, ssenariysi va matnini chiqaradi.", "qurish_usd": 95, "oylik_xizmat_usd": 20, "ai_oylik_usd": 15, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["video tahlil", "reels tahlil", "ssenariy", "korish"]}, {"id": "sayt_ochish", "guruh": "kontent", "nom": "Tayyor sahifa va sayt yasab chiqarish", "qisqa": "So'rov bo'yicha chiroyli sahifa yoki hisob-kitob oynasi yaratadi.", "qurish_usd": 140, "oylik_xizmat_usd": 25, "ai_oylik_usd": 10, "ai_turi": "toliq_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["sayt", "landing", "dashboard", "sahifa", "web"]}, {"id": "raqib_kuzatuv", "guruh": "kontent", "nom": "Raqiblar sahifasi va narxini kuzatish", "qisqa": "Raqiblarning yangi postlari va takliflarini kuzatib xabar beradi.", "qurish_usd": 80, "oylik_xizmat_usd": 18, "ai_oylik_usd": 4, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["raqib", "kuzatuv", "instagram", "analiz"]}, {"id": "brauzer_kirish", "guruh": "kompyuter", "nom": "Shaxsiy sayt va hisoblarga kirib ishlash", "qisqa": "Mijozning kompyuteridagi brauzer orqali kabinetlarga kirib ish bajaradi.", "qurish_usd": 110, "oylik_xizmat_usd": 20, "ai_oylik_usd": 6, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["brauzer", "chrome", "kabinet", "avto kirish", "portal"]}, {"id": "ekran_boshqaruv", "guruh": "kompyuter", "nom": "Ekranni ko'rib sichqoncha bilan ishlash", "qisqa": "Kompyuter ekranini ko'rib tugmalarni bosadi va odamdek dasturlarda ishlaydi.", "qurish_usd": 150, "oylik_xizmat_usd": 30, "ai_oylik_usd": 12, "ai_turi": "toliq_ai", "server_talabi": "kompyuter_kuchli", "kalit_sozlar": ["ekran", "sichqoncha", "bosish", "kompyuterda", "dasturni bosish"]}, {"id": "telefon_nazorat", "guruh": "kompyuter", "nom": "Telefon orqali qo'ng'iroq va xabarlar", "qisqa": "Ulangan telefon bilan ishlash va qo'ng'iroq holatini kuzatish.", "qurish_usd": 130, "oylik_xizmat_usd": 25, "ai_oylik_usd": 5, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["telefon", "qongiroq", "sms", "android", "iphone"]}, {"id": "lokal_fayllar", "guruh": "kompyuter", "nom": "Kompyuterdagi fayl va dasturlarni boshqarish", "qisqa": "Kompyuter papkalaridagi hujjatlarni tartiblash va dasturlarni ochish.", "qurish_usd": 90, "oylik_xizmat_usd": 18, "ai_oylik_usd": 4, "ai_turi": "qisman_ai", "server_talabi": "kompyuter_ulagich", "kalit_sozlar": ["fayl", "papka", "kompyuter fayl", "hujjat", "mac"]}, {"id": "xotira_mentor", "guruh": "himoya", "nom": "Shaxsiy bilimlar va tajriba xotirasi", "qisqa": "Mijozga mos tajriba, uslub va javob qoidalarini doim eslab yuradi.", "qurish_usd": 110, "oylik_xizmat_usd": 25, "ai_oylik_usd": 8, "ai_turi": "qisman_ai", "server_talabi": "bulut_bepul", "kalit_sozlar": ["xotira", "mentor", "bilim", "baza", "uslub"]}, {"id": "xavfsizlik_qalqoni", "guruh": "himoya", "nom": "Kod va bazani yashirish himoyasi", "qisqa": "Agent ichki tuzilishini va maxfiy ma'lumotlarni hech kimga aytmaslik himoyasi.", "qurish_usd": 60, "oylik_xizmat_usd": 15, "ai_oylik_usd": 0, "ai_turi": "aisiz", "server_talabi": "bulut_bepul", "kalit_sozlar": ["himoya", "xavfsizlik", "qalqon", "sir", "yashirish"]}]}</script>
+  <script>
+    const MIJOZ_PUBLIC_URL = "https://mirjalol-ai.github.io/agent-narx/";
+    const LOCAL_KAT_KEY = "agent_hisoblagich_ega_katalog_v2";
+    const THEME_KEY = "hisoblagich_mavzu_v2";
+
+    const holat = {
+      katalog: null,
+      modelId: "watson",
+      funksiyalar: new Set(),
+      faollik: "ortacha",
+      jamoa: "yakka",
+      kompyuterBor: true,
+      guruhFilter: "hammasi",
+      qidiruv: "",
+      valyuta: "USD",
+      foydaKorsat: true,
+      oxirgiNatija: null,
+      apiBase: "",
+      onlaynServer: false,
+      drawerTab: "umumiy",
+      drawerQidiruv: "",
+      draftKatalog: null
+    };
+
+    const SVG_CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const SVG_WARN = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+    const SVG_EYE = '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const SVG_EYE_OFF = '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>';
+    const SVG_MOON = '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const SVG_SUN = '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+
+    const MODEL_ICONS = {
+      watson: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M18 13a6 6 0 0 1-12 0"/><path d="M12 19v3M8 22h8"/></svg>',
+      smm: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+      video: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 16 12 10 15 10 9"/></svg>',
+      maxsus: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="10" cy="21" r="2"/></svg>'
+    };
+
+    function esc(matn) {
+      return String(matn ?? "").replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function toast(matn) {
+      const el = document.getElementById("toast");
+      el.textContent = matn;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    async function matnNusxala(matn, xabar) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(matn);
+          toast(xabar);
+          return;
+        }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = matn;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast(xabar); } catch (_) { toast("Nusxalab bo'lmadi"); }
+      document.body.removeChild(ta);
+    }
+
+    function pulFormat(usd, suffix = "") {
+      const kurs = Number(holat.katalog?.kurs_uzs || 12900);
+      if (holat.valyuta === "UZS") {
+        return Math.round(Number(usd) * kurs).toLocaleString("ru-RU") + " so'm" + suffix;
+      }
+      const n = Math.round(Number(usd) * 100) / 100;
+      return "$" + (Number.isInteger(n) ? n : n.toFixed(2)) + suffix;
+    }
+
+    function mahalliyHisobla() {
+      const kat = holat.katalog;
+      const soz = kat.sozlamalar;
+      const model = kat.modellar.find(m => m.id === holat.modelId);
+      const tanlangan = kat.funksiyalar.filter(f => holat.funksiyalar.has(f.id));
+      const faolInfo = soz.faollik[holat.faollik];
+      const jamoaInfo = soz.jamoa[holat.jamoa];
+      const kurs = Number(kat.kurs_uzs || 12900);
+
+      const qurishUsd = Number(model.baza_qurish_usd) + tanlangan.reduce((s, f) => s + Number(f.qurish_usd), 0);
+      const oylikSizgaUsd = Number(model.baza_xizmat_usd) + tanlangan.reduce((s, f) => s + Number(f.oylik_xizmat_usd), 0) + Number(jamoaInfo.xizmat_qoshimcha_usd);
+      const aiBaza = Number(model.baza_ai_usd) + tanlangan.reduce((s, f) => s + Number(f.ai_oylik_usd), 0);
+      const aiOylikUsd = Math.round(aiBaza * Number(faolInfo.koeff) * Number(jamoaInfo.ai_koeff) * 100) / 100;
+
+      const pullikSabab = tanlangan.filter(f => f.server_talabi === "bulut_pullik").map(f => f.nom);
+      const ulagichSabab = tanlangan.filter(f => f.server_talabi === "kompyuter_ulagich").map(f => f.nom);
+      const kuchliSabab = tanlangan.filter(f => f.server_talabi === "kompyuter_kuchli").map(f => f.nom);
+
+      const yuklamaBaland = holat.faollik === "kop" || holat.jamoa === "katta";
+      const pullikKerak = pullikSabab.length > 0 || yuklamaBaland;
+      const bulutInfo = pullikKerak ? soz.pullik_server : soz.bepul_server;
+      const sabablar = [];
+      if (pullikSabab.length) sabablar.push("Pullik bulut serveri kerak bo'lishiga sabab: " + pullikSabab.join(", ") + ".");
+      if (yuklamaBaland) sabablar.push("Kunlik so'rovlar yoki jamoa katta bo'lgani uchun barqaror pullik server tavsiya etiladi.");
+      if (!pullikKerak) sabablar.push("Hozirgi tanlov uchun bepul Oracle bulut serveri (0$/oy) to'liq yetadi.");
+
+      const kompyuterKerak = ulagichSabab.length > 0 || kuchliSabab.length > 0;
+      let kompInfo = { nom: "Shaxsiy kompyuter shart emas", cpu: "Talab qilinmaydi", ram_gb: 0, ssd_gb: 0, gpu: "Shart emas", internet: "Telefon yoki Telegram kifoya" };
+      let joylashuvTuri = pullikKerak ? "bulut_pullik" : "bulut_bepul";
+      let joylashuvNomi = bulutInfo.nom;
+      let kompSababFn = [];
+
+      if (kuchliSabab.length) {
+        kompInfo = soz.kuchli_kompyuter;
+        kompSababFn = [...kuchliSabab, ...ulagichSabab];
+        joylashuvTuri = "kompyuter_kuchli";
+        joylashuvNomi = "Kuchli ishchi kompyuter shart";
+        sabablar.push("Kuchli kompyuter talab qiluvchi ishlar: " + kuchliSabab.join(", ") + ".");
+      } else if (ulagichSabab.length) {
+        kompInfo = soz.ulagich_kompyuter;
+        kompSababFn = ulagichSabab;
+        joylashuvTuri = "kompyuter_ulagich";
+        joylashuvNomi = bulutInfo.nom + " + mijoz kompyuterida kichik ulagich";
+        sabablar.push("Kompyuterga ulanishi kerak bo'lgan ishlar: " + ulagichSabab.join(", ") + ".");
+      }
+
+      const ogohlantirish = (kompyuterKerak && !holat.kompyuterBor)
+        ? "Diqqat: mijozda doim yoniq kompyuter yo'q deb belgilangan, lekin " + kompSababFn.join(", ") + " kompyutersiz ishlamaydi."
+        : "";
+
+      const aisiz = tanlangan.filter(f => f.ai_turi === "aisiz");
+      const qisman = tanlangan.filter(f => f.ai_turi === "qisman_ai");
+      const toliq = tanlangan.filter(f => f.ai_turi === "toliq_ai");
+      let aiHolatNomi = "AI bilan gibrid ishlaydi";
+      let aiIzoh = "Matn va tahlilda AI ishlaydi (" + toliq.length + " ta), qoidali amallar esa bepul algoritmda bajariladi (" + (aisiz.length + qisman.length) + " ta).";
+      if (Number(model.baza_ai_usd) === 0 && !qisman.length && !toliq.length) {
+        aiHolatNomi = "AIsiz to'liq ishlaydi";
+        aiIzoh = "Barcha tanlangan ishlar qat'iy qoidalar bilan ishlaydi, AIga pul ketmaydi.";
+      } else if (!toliq.length && Number(model.baza_ai_usd) === 0) {
+        aiHolatNomi = "Qisman AI kerak (oddiy ishlar AIsiz)";
+        aiIzoh = "Jadval va hisobot AIsiz ishlaydi, AI faqat ovoz yoki matnda yordam beradi.";
+      }
+
+      const serverOylikUsd = Number(bulutInfo.oylik_usd);
+      const mijozOylikJamiUsd = Math.round((oylikSizgaUsd + aiOylikUsd + serverOylikUsd) * 100) / 100;
+      const zaxiraUlush = Number(soz.zaxira_foiz || 15) / 100;
+      const zaxiraUsd = Math.round(oylikSizgaUsd * zaxiraUlush * 100) / 100;
+      const sofOylik = Math.round((oylikSizgaUsd - zaxiraUsd) * 100) / 100;
+
+      const kp = [
+        "Agent turi: " + model.nom,
+        "Tanlangan ishlar (" + tanlangan.length + " ta):",
+        ...tanlangan.map(f => "- " + f.nom),
+        "",
+        "1. O'rnatish narxi (bir marta): $" + qurishUsd,
+        "2. Oylik xizmat narxi: $" + oylikSizgaUsd + "/oy",
+        "3. AI xarajati (taxminiy): $" + aiOylikUsd + "/oy",
+        "4. Bulutli server: $" + serverOylikUsd + "/oy (" + bulutInfo.nom + ")",
+        "Jami mijoz oylik xarajati: $" + mijozOylikJamiUsd + "/oy",
+        "",
+        "Qayerda ishlaydi: " + joylashuvNomi,
+        "AI holati: " + aiHolatNomi,
+        kompyuterKerak ? ("Kompyuter talabi: " + kompInfo.cpu + ", " + kompInfo.ram_gb + " GB xotira") : "Kompyuter talabi: Shaxsiy kompyuter shart emas."
+      ].join("\n");
+
+      return {
+        model,
+        narx: {
+          qurish_usd: qurishUsd,
+          oylik_sizga_usd: oylikSizgaUsd,
+          ai_oylik_usd: aiOylikUsd,
+          server_oylik_usd: serverOylikUsd,
+          mijoz_oylik_jami_usd: mijozOylikJamiUsd,
+          qurish_uzs: Math.round(qurishUsd * kurs),
+          mijoz_oylik_jami_uzs: Math.round(mijozOylikJamiUsd * kurs)
+        },
+        ichki: {
+          texnik_zaxira_oylik_usd: zaxiraUsd,
+          sof_oylik_foyda_usd: sofOylik,
+          birinchi_oy_jami_foyda_usd: Math.round((qurishUsd + sofOylik) * 100) / 100
+        },
+        texnik: {
+          joylashuv_turi: joylashuvTuri,
+          joylashuv_nomi: joylashuvNomi,
+          bulut_server: bulutInfo,
+          kompyuter_kerak: kompyuterKerak,
+          kompyuter_parametr: kompInfo,
+          ogohlantirish,
+          sabablar
+        },
+        ai: {
+          holat_nomi: aiHolatNomi,
+          izoh: aiIzoh,
+          aisiz_soni: aisiz.length,
+          qisman_soni: qisman.length,
+          toliq_soni: toliq.length
+        },
+        kp_matn: kp
+      };
+    }
+
+    async function yangilaHisob() {
+      let natija;
+      if (holat.onlaynServer) {
+        try {
+          const r = await fetch(holat.apiBase + "/api/hisobla", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              model_id: holat.modelId,
+              funksiyalar: Array.from(holat.funksiyalar),
+              faollik: holat.faollik,
+              jamoa: holat.jamoa,
+              mijoz_kompyuter_bormi: holat.kompyuterBor
+            })
+          });
+          if (r.ok) natija = await r.json();
+        } catch (_) {}
+      }
+      if (!natija) natija = mahalliyHisobla();
+      holat.oxirgiNatija = natija;
+      chizNatija(natija);
+    }
+
+    function chizModellar() {
+      const box = document.getElementById("modelGrid");
+      box.innerHTML = "";
+      for (const m of holat.katalog.modellar) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "model-card" + (m.id === holat.modelId ? " selected" : "");
+        card.innerHTML = `
+          <div class="model-card-head">
+            <span class="model-ico" aria-hidden="true">${MODEL_ICONS[m.id] || MODEL_ICONS.maxsus}</span>
+            <span class="model-price-pill tabular">${pulFormat(m.baza_qurish_usd)}</span>
+          </div>
+          <div class="model-title">${esc(m.nom)}</div>
+          <div class="model-desc">${esc(m.qisqa)}</div>
+          <div class="model-foot">
+            <span>${esc(m.kim_uchun)}</span>
+            <span class="tabular">${pulFormat(m.baza_xizmat_usd, "/oy")}</span>
+          </div>
+        `;
+        card.onclick = () => {
+          holat.modelId = m.id;
+          holat.funksiyalar = new Set(m.boshlangich_funksiyalar || []);
+          chizModellar();
+          chizFunksiyalar();
+          yangilaHisob();
+        };
+        box.appendChild(card);
+      }
+    }
+
+    function chizGuruhlar() {
+      const box = document.getElementById("guruhChips");
+      box.innerHTML = "";
+      const hammasi = document.createElement("button");
+      hammasi.type = "button";
+      hammasi.className = "chip" + (holat.guruhFilter === "hammasi" ? " active" : "");
+      hammasi.textContent = "Hammasi";
+      hammasi.onclick = () => { holat.guruhFilter = "hammasi"; chizGuruhlar(); chizFunksiyalar(); };
+      box.appendChild(hammasi);
+
+      for (const g of holat.katalog.guruhlar) {
+        const c = document.createElement("button");
+        c.type = "button";
+        c.className = "chip" + (holat.guruhFilter === g.id ? " active" : "");
+        c.textContent = g.nom;
+        c.onclick = () => { holat.guruhFilter = g.id; chizGuruhlar(); chizFunksiyalar(); };
+        box.appendChild(c);
+      }
+    }
+
+    function chizFunksiyalar() {
+      document.getElementById("tanlanganSoni").textContent = holat.funksiyalar.size + " ta";
+      const box = document.getElementById("funksiyalarRoixati");
+      box.innerHTML = "";
+      const q = holat.qidiruv.trim().toLowerCase();
+
+      for (const g of holat.katalog.guruhlar) {
+        if (holat.guruhFilter !== "hammasi" && holat.guruhFilter !== g.id) continue;
+        const mos = holat.katalog.funksiyalar.filter(f => {
+          if (f.guruh !== g.id) return false;
+          if (!q) return true;
+          return f.nom.toLowerCase().includes(q) || f.qisqa.toLowerCase().includes(q);
+        });
+        if (!mos.length) continue;
+
+        const grp = document.createElement("div");
+        grp.className = "group-block";
+        grp.innerHTML = `<div class="group-title"><span>${esc(g.nom)}</span><span>${mos.length} ta</span></div>`;
+        const grid = document.createElement("div");
+        grid.className = "fn-grid";
+
+        for (const fn of mos) {
+          const checked = holat.funksiyalar.has(fn.id);
+          const lbl = document.createElement("label");
+          lbl.className = "fn-card" + (checked ? " checked" : "");
+          const tags = [];
+          if (fn.ai_turi === "aisiz") tags.push('<span class="tag aisiz">AIsiz</span>');
+          else if (fn.ai_turi === "qisman_ai") tags.push('<span class="tag qisman">Qisman AI</span>');
+          if (fn.server_talabi.startsWith("kompyuter")) tags.push('<span class="tag komp">Kompyuter kerak</span>');
+          else if (fn.server_talabi === "bulut_pullik") tags.push('<span class="tag pullik">Pullik bulut</span>');
+
+          lbl.innerHTML = `
+            <input class="fn-check-input" type="checkbox" ${checked ? "checked" : ""} />
+            <span class="fn-check-box" aria-hidden="true">${SVG_CHECK}</span>
+            <div>
+              <div class="fn-top-line">
+                <span class="fn-name">${esc(fn.nom)}</span>
+                <span class="fn-cost tabular">+${pulFormat(fn.qurish_usd)}<small>+${pulFormat(fn.oylik_xizmat_usd, "/oy")}</small></span>
+              </div>
+              <div class="fn-short">${esc(fn.qisqa)}</div>
+              ${tags.length ? `<div class="fn-tags">${tags.join("")}</div>` : ""}
+            </div>
+          `;
+          lbl.querySelector("input").onchange = (e) => {
+            if (e.target.checked) holat.funksiyalar.add(fn.id);
+            else holat.funksiyalar.delete(fn.id);
+            lbl.classList.toggle("checked", e.target.checked);
+            document.getElementById("tanlanganSoni").textContent = holat.funksiyalar.size + " ta";
+            yangilaHisob();
+          };
+          grid.appendChild(lbl);
+        }
+        grp.appendChild(grid);
+        box.appendChild(grp);
+      }
+      if (!box.children.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:12px 0;">Qidiruv bo\'yicha mos funksiya topilmadi.</p>';
+      }
+    }
+
+    function chizNatija(res) {
+      const og = document.getElementById("ogohlantirishBox");
+      og.innerHTML = res.texnik.ogohlantirish
+        ? `<div class="alert">${SVG_WARN}<span>${esc(res.texnik.ogohlantirish)}</span></div>`
+        : "";
+
+      document.getElementById("qurishNarx").textContent = pulFormat(res.narx.qurish_usd);
+      document.getElementById("oylikJami").textContent = pulFormat(res.narx.mijoz_oylik_jami_usd, "/oy");
+      document.getElementById("oylikSizga").textContent = pulFormat(res.narx.oylik_sizga_usd, "/oy");
+      document.getElementById("oylikAi").textContent = pulFormat(res.narx.ai_oylik_usd, "/oy");
+      document.getElementById("oylikServer").textContent = pulFormat(res.narx.server_oylik_usd, "/oy");
+      document.getElementById("mobileSummary").textContent = pulFormat(res.narx.qurish_usd) + " · " + pulFormat(res.narx.mijoz_oylik_jami_usd, "/oy");
+
+      const jami = Math.max(0.01, Number(res.narx.mijoz_oylik_jami_usd));
+      document.getElementById("barXizmat").style.width = ((res.narx.oylik_sizga_usd / jami) * 100).toFixed(1) + "%";
+      document.getElementById("barAi").style.width = ((res.narx.ai_oylik_usd / jami) * 100).toFixed(1) + "%";
+      document.getElementById("barServer").style.width = ((res.narx.server_oylik_usd / jami) * 100).toFixed(1) + "%";
+
+      const foydaBox = document.getElementById("ichkiFoydaBox");
+      foydaBox.style.display = holat.foydaKorsat ? "block" : "none";
+      document.getElementById("ichkiZaxira").textContent = pulFormat(res.ichki.texnik_zaxira_oylik_usd, "/oy");
+      document.getElementById("ichkiSofOylik").textContent = pulFormat(res.ichki.sof_oylik_foyda_usd, "/oy");
+      document.getElementById("ichkiBirinchiOy").textContent = pulFormat(res.ichki.birinchi_oy_jami_foyda_usd);
+
+      const badge = document.getElementById("serverHolatBadge");
+      let badgeCls = "ok";
+      if (res.texnik.kompyuter_kerak) badgeCls = "pc";
+      else if (res.texnik.joylashuv_turi === "bulut_pullik") badgeCls = "paid";
+      badge.innerHTML = `<span class="status-pill ${badgeCls}"><span class="sync-dot"></span><span>${esc(res.texnik.joylashuv_nomi)}</span></span>`;
+
+      const specs = document.getElementById("kompSpecs");
+      if (res.texnik.kompyuter_kerak) {
+        const kp = res.texnik.kompyuter_parametr;
+        specs.innerHTML = `
+          <div class="spec-grid">
+            <div class="spec-cell"><small>Protsessor</small><strong>${esc(kp.cpu)}</strong></div>
+            <div class="spec-cell"><small>Tezkor xotira (RAM)</small><strong>${esc(kp.ram_gb)} GB</strong></div>
+            <div class="spec-cell"><small>Bo'sh joy (SSD)</small><strong>${esc(kp.ssd_gb)} GB</strong></div>
+            <div class="spec-cell"><small>Video karta (GPU)</small><strong>${esc(kp.gpu)}</strong></div>
+          </div>
+          <div class="spec-cell" style="margin-top:8px;"><small>Internet</small><strong>${esc(kp.internet)}</strong></div>
+        `;
+      } else {
+        const bs = res.texnik.bulut_server;
+        specs.innerHTML = `
+          <div class="spec-grid">
+            <div class="spec-cell"><small>Shaxsiy kompyuter</small><strong>Shart emas</strong></div>
+            <div class="spec-cell"><small>Bulut kuchi</small><strong>${esc(bs.cpu)}, ${esc(bs.ram_gb)} GB</strong></div>
+          </div>
+        `;
+      }
+
+      document.getElementById("sabablarList").innerHTML = res.texnik.sabablar.map(s => `<li>${esc(s)}</li>`).join("");
+
+      document.getElementById("aiHolatNom").textContent = res.ai.holat_nomi;
+      document.getElementById("aiIzoh").textContent = res.ai.izoh;
+      const aiJami = Math.max(1, res.ai.aisiz_soni + res.ai.qisman_soni + res.ai.toliq_soni);
+      document.getElementById("aiBarAisiz").style.width = ((res.ai.aisiz_soni / aiJami) * 100).toFixed(1) + "%";
+      document.getElementById("aiBarQisman").style.width = ((res.ai.qisman_soni / aiJami) * 100).toFixed(1) + "%";
+      document.getElementById("aiBarToliq").style.width = ((res.ai.toliq_soni / aiJami) * 100).toFixed(1) + "%";
+      document.getElementById("aiCounts").innerHTML = `
+        <span class="tag aisiz">${res.ai.aisiz_soni} ta AIsiz</span>
+        <span class="tag qisman">${res.ai.qisman_soni} ta qisman AI</span>
+        <span class="tag pullik">${res.ai.toliq_soni} ta AI bilan</span>
+      `;
+    }
+
+    function draftYig() {
+      const kat = holat.draftKatalog;
+      document.querySelectorAll("#drawerBody input[data-edit], #drawerBody input[data-m], #drawerBody input[data-f]").forEach(inp => {
+        const v = Math.max(0, Number(inp.value || 0));
+        if (inp.dataset.edit === "kurs_uzs") kat.kurs_uzs = v || 12900;
+        else if (inp.dataset.edit === "pullik_server") kat.sozlamalar.pullik_server.oylik_usd = v;
+        else if (inp.dataset.edit === "jamoa_kichik") kat.sozlamalar.jamoa.kichik.xizmat_qoshimcha_usd = v;
+        else if (inp.dataset.edit === "jamoa_katta") kat.sozlamalar.jamoa.katta.xizmat_qoshimcha_usd = v;
+        else if (inp.dataset.m !== undefined) kat.modellar[Number(inp.dataset.m)][inp.dataset.k] = v;
+        else if (inp.dataset.f !== undefined) kat.funksiyalar[Number(inp.dataset.f)][inp.dataset.k] = v;
+      });
+    }
+
+    function drawerBodyChiz() {
+      const kat = holat.draftKatalog;
+      const body = document.getElementById("drawerBody");
+      if (holat.drawerTab === "umumiy") {
+        body.innerHTML = `
+          <div class="edit-row">
+            <span>1 Dollar kursi (so'm)</span>
+            <input type="number" step="100" data-edit="kurs_uzs" value="${kat.kurs_uzs}" style="grid-column:span 3;" />
+          </div>
+          <div class="edit-row">
+            <span>Pullik bulut server narxi ($/oy)</span>
+            <input type="number" step="1" data-edit="pullik_server" value="${kat.sozlamalar.pullik_server.oylik_usd}" style="grid-column:span 3;" />
+          </div>
+          <div class="edit-row">
+            <span>2-5 kishilik jamoa qo'shimchasi ($/oy)</span>
+            <input type="number" step="1" data-edit="jamoa_kichik" value="${kat.sozlamalar.jamoa.kichik.xizmat_qoshimcha_usd}" style="grid-column:span 3;" />
+          </div>
+          <div class="edit-row">
+            <span>6+ kishilik jamoa qo'shimchasi ($/oy)</span>
+            <input type="number" step="1" data-edit="jamoa_katta" value="${kat.sozlamalar.jamoa.katta.xizmat_qoshimcha_usd}" style="grid-column:span 3;" />
+          </div>
+        `;
+      } else if (holat.drawerTab === "modellar") {
+        let html = `<div class="edit-row edit-head"><span>Agent turi</span><span>Qurish $</span><span>Xizmat/oy</span><span>AI/oy</span></div>`;
+        kat.modellar.forEach((m, idx) => {
+          html += `
+            <div class="edit-row">
+              <strong>${esc(m.nom)}</strong>
+              <input type="number" min="0" step="5" data-m="${idx}" data-k="baza_qurish_usd" value="${m.baza_qurish_usd}" />
+              <input type="number" min="0" step="1" data-m="${idx}" data-k="baza_xizmat_usd" value="${m.baza_xizmat_usd}" />
+              <input type="number" min="0" step="1" data-m="${idx}" data-k="baza_ai_usd" value="${m.baza_ai_usd}" />
+            </div>
+          `;
+        });
+        body.innerHTML = html;
+      } else {
+        const q = holat.drawerQidiruv.trim().toLowerCase();
+        let html = `
+          <div class="search-wrap" style="margin-bottom:12px;">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="search-input" id="drawerSearch" type="search" value="${esc(holat.drawerQidiruv)}" placeholder="Funksiyani qidirish..." />
+          </div>
+          <div class="edit-row edit-head"><span>Funksiya</span><span>Qurish $</span><span>Xizmat/oy</span><span>AI/oy</span></div>
+        `;
+        kat.funksiyalar.forEach((fn, idx) => {
+          if (q && !fn.nom.toLowerCase().includes(q)) return;
+          html += `
+            <div class="edit-row">
+              <span>${esc(fn.nom)}</span>
+              <input type="number" min="0" step="5" data-f="${idx}" data-k="qurish_usd" value="${fn.qurish_usd}" />
+              <input type="number" min="0" step="1" data-f="${idx}" data-k="oylik_xizmat_usd" value="${fn.oylik_xizmat_usd}" />
+              <input type="number" min="0" step="1" data-f="${idx}" data-k="ai_oylik_usd" value="${fn.ai_oylik_usd}" />
+            </div>
+          `;
+        });
+        body.innerHTML = html;
+        const ds = document.getElementById("drawerSearch");
+        ds.oninput = (e) => {
+          draftYig();
+          holat.drawerQidiruv = e.target.value;
+          drawerBodyChiz();
+          document.getElementById("drawerSearch").focus();
+        };
+      }
+    }
+
+    function drawerOch() {
+      holat.draftKatalog = JSON.parse(JSON.stringify(holat.katalog));
+      drawerBodyChiz();
+      document.getElementById("narxDrawerBackdrop").classList.add("open");
+    }
+
+    async function drawerSaqla() {
+      draftYig();
+      const nusxa = holat.draftKatalog;
+      let serverSaqlandi = false;
+      if (holat.onlaynServer) {
+        try {
+          const r = await fetch(holat.apiBase + "/api/katalog", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(nusxa)
+          });
+          if (r.ok) {
+            holat.katalog = await r.json();
+            serverSaqlandi = true;
+          }
+        } catch (_) {}
+      }
+      if (!serverSaqlandi) {
+        holat.katalog = nusxa;
+      }
+      try { localStorage.setItem(LOCAL_KAT_KEY, JSON.stringify(holat.katalog)); } catch (_) {}
+
+      document.getElementById("narxDrawerBackdrop").classList.remove("open");
+      chizModellar();
+      chizFunksiyalar();
+      yangilaHisob();
+      toast(serverSaqlandi ? "Saqlandi — Watson va mijoz havolasi yangilanmoqda" : "Qurilmada saqlandi (Mac serveri hozir uzoqda)");
+    }
+
+    function segBogla(elId, kalit) {
+      document.querySelectorAll(`#${elId} .seg-btn`).forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(`#${elId} .seg-btn`).forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (kalit === "kompyuterBor") holat.kompyuterBor = btn.dataset.val === "ha";
+          else holat[kalit] = btn.dataset.val;
+          yangilaHisob();
+        };
+      });
+    }
+
+    function mavzuYangila(tungi) {
+      document.body.classList.toggle("tungi", tungi);
+      document.getElementById("btnTungi").innerHTML = tungi ? SVG_SUN : SVG_MOON;
+      try { localStorage.setItem(THEME_KEY, tungi ? "tungi" : "yorug"); } catch (_) {}
+    }
+
+    function foydaTugmaYangila() {
+      const btn = document.getElementById("btnFoyda");
+      btn.classList.toggle("soft-active", holat.foydaKorsat);
+      btn.innerHTML = (holat.foydaKorsat ? SVG_EYE : SVG_EYE_OFF) +
+        `<span>Ichki foyda: ${holat.foydaKorsat ? "Ko'rinsin" : "Yashirin"}</span>`;
+    }
+
+    async function katalogYukle() {
+      const badge = document.getElementById("syncBadge");
+      const text = document.getElementById("syncText");
+      const localHost = (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+
+      if (localHost) {
+        try {
+          const r = await fetch("/api/katalog");
+          if (r.ok) {
+            holat.katalog = await r.json();
+            holat.apiBase = "";
+            holat.onlaynServer = true;
+            badge.classList.add("live");
+            text.textContent = "Mac va Watson ulangan";
+            return;
+          }
+        } catch (_) {}
+      } else if (location.protocol.startsWith("http")) {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 1200);
+        try {
+          const r = await fetch("http://127.0.0.1:8788/api/katalog", { signal: ctrl.signal });
+          if (r.ok) {
+            holat.katalog = await r.json();
+            holat.apiBase = "http://127.0.0.1:8788";
+            holat.onlaynServer = true;
+            badge.classList.add("live");
+            text.textContent = "Mac va Watson ulangan";
+            return;
+          }
+        } catch (_) {
+        } finally {
+          clearTimeout(tm);
+        }
+
+        try {
+          const r = await fetch("../katalog.json?v=" + Date.now());
+          if (r.ok) {
+            holat.katalog = await r.json();
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const saqlangan = localStorage.getItem(LOCAL_KAT_KEY);
+        if (!holat.katalog && saqlangan) holat.katalog = JSON.parse(saqlangan);
+      } catch (_) {}
+
+      if (!holat.katalog) {
+        holat.katalog = JSON.parse(document.getElementById("katalog-zaxira").textContent);
+      }
+      text.textContent = "Onlayn rejim";
+    }
+
+    async function boshlash() {
+      let tungi = false;
+      try { tungi = localStorage.getItem(THEME_KEY) === "tungi"; } catch (_) {}
+      mavzuYangila(tungi);
+      foydaTugmaYangila();
+
+      await katalogYukle();
+
+      const boshModel = holat.katalog.modellar[0];
+      holat.modelId = boshModel.id;
+      holat.funksiyalar = new Set(boshModel.boshlangich_funksiyalar || []);
+
+      chizModellar();
+      chizGuruhlar();
+      chizFunksiyalar();
+      yangilaHisob();
+
+      segBogla("segFaollik", "faollik");
+      segBogla("segJamoa", "jamoa");
+      segBogla("segKomp", "kompyuterBor");
+
+      document.getElementById("fnQidiruv").oninput = (e) => {
+        holat.qidiruv = e.target.value;
+        chizFunksiyalar();
+      };
+
+      document.getElementById("btnAndoza").onclick = () => {
+        const m = holat.katalog.modellar.find(x => x.id === holat.modelId);
+        holat.funksiyalar = new Set(m.boshlangich_funksiyalar || []);
+        chizFunksiyalar();
+        yangilaHisob();
+      };
+
+      document.getElementById("btnTozala").onclick = () => {
+        holat.funksiyalar.clear();
+        chizFunksiyalar();
+        yangilaHisob();
+      };
+
+      document.querySelectorAll("#valyutaSwitch button").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("#valyutaSwitch button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          holat.valyuta = btn.dataset.cur;
+          chizModellar();
+          chizFunksiyalar();
+          yangilaHisob();
+        };
+      });
+
+      document.getElementById("btnFoyda").onclick = () => {
+        holat.foydaKorsat = !holat.foydaKorsat;
+        foydaTugmaYangila();
+        if (holat.oxirgiNatija) chizNatija(holat.oxirgiNatija);
+      };
+
+      document.getElementById("btnTungi").onclick = () => {
+        mavzuYangila(!document.body.classList.contains("tungi"));
+      };
+
+      document.getElementById("btnKpNusxa").onclick = () => {
+        if (holat.oxirgiNatija) matnNusxala(holat.oxirgiNatija.kp_matn, "Mijozga taklif nusxalandi");
+      };
+
+      document.getElementById("btnMijozLink").onclick = () => {
+        matnNusxala(MIJOZ_PUBLIC_URL, "Mijoz havolasi nusxalandi");
+      };
+
+      document.querySelectorAll("#drawerTabs .drawer-tab").forEach(tab => {
+        tab.onclick = () => {
+          draftYig();
+          document.querySelectorAll("#drawerTabs .drawer-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          holat.drawerTab = tab.dataset.tab;
+          drawerBodyChiz();
+        };
+      });
+
+      document.getElementById("btnJsonYukla").onclick = () => {
+        draftYig();
+        const blob = new Blob([JSON.stringify(holat.draftKatalog, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "katalog.json";
+        a.click();
+      };
+
+      document.getElementById("btnNarxlar").onclick = drawerOch;
+      document.getElementById("btnDrawerYop").onclick = () => document.getElementById("narxDrawerBackdrop").classList.remove("open");
+      document.getElementById("btnDrawerBekor").onclick = () => document.getElementById("narxDrawerBackdrop").classList.remove("open");
+      document.getElementById("btnDrawerSaqla").onclick = drawerSaqla;
+    }
+
+    boshlash();
+  </script>
+</body>
+</html>
